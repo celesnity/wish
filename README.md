@@ -12,7 +12,8 @@ A get-well page set in the style of Binh Pham's [Digital Plant](https://github.c
 | `lilies/extra.css` | Styles for the streaming text and the credit line |
 | `lilies/footer.html` | The credit line |
 | `site/` | The built page: static files, ready to serve |
-| `build.sh`, `tools/` | The build |
+| `build.sh` | Builds `site/` |
+| `.claude/skills/digital-plant/` | The Digital Plant skill: how to make pages in the book's style (`SKILL.md`), its build scripts, and Binh Pham's original code in `digital-plants/` (see `UPSTREAM.md`) |
 
 ## Change the lilies
 
@@ -31,21 +32,15 @@ H -> F[+++FFK][---FFK]FF[++FFFL][--FFFL]FFFL
 
 ## Build
 
-The page uses the book's own components, so it compiles inside a checkout of that repo:
+The page uses the book's own components, so it compiles inside Binh Pham's code. A copy of it comes with the skill, so you don't need to clone it:
 
 ```bash
-git clone https://github.com/pham-tuan-binh/digital-plants
+./build.sh
 ```
 
-```bash
-(cd digital-plants && npm ci)
-```
+The first run installs that copy's dependencies with `npm ci`. Then the build writes `site/`. To build against another checkout instead, pass its path: `./build.sh path/to/digital-plants`.
 
-```bash
-./build.sh ./digital-plants
-```
-
-This writes `site/`. To view it, serve that folder:
+To view the page, serve `site/`:
 
 ```bash
 python3 -m http.server 8000 --directory site
@@ -55,4 +50,6 @@ React comes from jsDelivr through an import map in `index.html`, so there is no 
 
 ## Credit
 
-The drawing engine, the components in `site/components` and `site/lib`, and the visual style are Binh Pham's, from [Digital Plant](https://github.com/pham-tuan-binh/digital-plants). That repository has no licence, so keep this repo private unless he agrees otherwise.
+The drawing engine, the components in `site/components` and `site/lib`, the code in `.claude/skills/digital-plant/digital-plants/`, and the visual style are Binh Pham's, from [Digital Plant](https://github.com/pham-tuan-binh/digital-plants). That repository has no licence, so keep this repo private unless he agrees otherwise.
+
+Claude Code picks up the skill when it works in this repo. Ask it for a new page "in the style of Digital Plant" and it follows `SKILL.md`.
