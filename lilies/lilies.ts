@@ -9,7 +9,8 @@ export const WISH = [
   "Until then, please know that you are very much in our thoughts.",
 ];
 
-const key = "celesnity:wish:lilies:v1";
+const card = typeof document === "undefined" ? undefined : document.documentElement.dataset.bouquet;
+const key = card ? `celesnity:wish:lilies:${card}:v1` : "celesnity:wish:lilies:v1";
 let sessionId: string | undefined;
 
 function bouquetId(): string {

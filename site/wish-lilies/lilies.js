@@ -6,7 +6,8 @@ export const WISH = [
     "As Christmas approaches and another year draws to a close, we wish you both a very Merry Christmas and a Happy New Year. May the coming year bring you good health, enduring happiness, and countless more beautiful moments together. Above all, we hope that very soon, the two of you will be celebrating these occasions in the warmth and comfort of your own home.",
     "Until then, please know that you are very much in our thoughts.",
 ];
-const key = "celesnity:wish:lilies:v1";
+const card = typeof document === "undefined" ? undefined : document.documentElement.dataset.bouquet;
+const key = card ? `celesnity:wish:lilies:${card}:v1` : "celesnity:wish:lilies:v1";
 let sessionId;
 function bouquetId() {
     if (sessionId)

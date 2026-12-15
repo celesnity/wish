@@ -14,3 +14,4 @@ rm -rf "$DP/wish-lilies"; cp -R "$ROOT/lilies" "$DP/wish-lilies"
   "A personal get-well letter with double white lilies, Christmas wishes and warm hopes for the New Year." \
   "$ROOT/lilies/extra.css" "$ROOT/lilies/footer.html"
 rm -rf "$DP/wish-lilies"
+python3 "$ROOT/anhNamTran/build.py"
