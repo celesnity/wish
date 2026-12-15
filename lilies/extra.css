@@ -5,3 +5,6 @@
   @keyframes wish-blink { 50% { opacity: 0.2; } }
   .credit { margin: 0 auto; padding: 0 2rem 7vh; max-width: 46rem; text-align: center; font-size: 0.86rem; font-style: italic; color: var(--faint); }
   @media (prefers-reduced-motion: reduce) { .wish-tok, .wish-caret { animation: none; } }
+  .signature { margin-top: 1.5rem; text-align: left; }
+  .signature p { margin: 0.7rem 0 0; font-style: italic; }
+  @media (max-width: 540px) { .scene-story > p.wish { text-align: left; } }
