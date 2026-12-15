@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lilies</title>
+<meta name="claude:search" content="A short illustrated get-well note set like a page from a botanical book, in which a wish writes itself in a few letters at a time and a bunch of vivid pink lilies with green buds grows on cream paper from the L-system rules printed under it. Graphite stems and watercolour flowers, with the lily&#x27;s name and what it means. A digital flower card for someone resting in hospital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body { --font-body: "EB Garamond"; }
+  #root { display: contents; }
+  .wish-off { color: transparent; }
+  .wish-tok { animation: wish-ink 0.25s ease both; }
+  @keyframes wish-ink { from { opacity: 0; } to { opacity: 1; } }
+  .wish-caret { display: inline-block; width: 0.34em; height: 0.34em; margin-left: 0.1em; border-radius: 50%; background: var(--ink); vertical-align: 0.12em; animation: wish-blink 1s ease-in-out infinite; }
+  @keyframes wish-blink { 50% { opacity: 0.2; } }
+  .credit { margin: 0 auto; padding: 0 2rem 7vh; max-width: 46rem; text-align: center; font-size: 0.86rem; font-style: italic; color: var(--faint); }
+  @media (prefers-reduced-motion: reduce) { .wish-tok, .wish-caret { animation: none; } }
+
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://cdn.jsdelivr.net/npm/react@19.2.8/+esm",
+    "react/jsx-runtime": "https://cdn.jsdelivr.net/npm/react@19.2.8/jsx-runtime/+esm",
+    "react-dom/client": "https://cdn.jsdelivr.net/npm/react-dom@19.2.8/client/+esm"
+  }
+}
+</script>
+</head>
+<body>
+<div id="root"></div>
+<p class="credit">Drawn with Binh Pham’s <a href="https://github.com/pham-tuan-binh/digital-plants">Digital Plant</a>.</p>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

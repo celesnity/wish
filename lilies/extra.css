@@ -1,0 +1,7 @@
+  .wish-off { color: transparent; }
+  .wish-tok { animation: wish-ink 0.25s ease both; }
+  @keyframes wish-ink { from { opacity: 0; } to { opacity: 1; } }
+  .wish-caret { display: inline-block; width: 0.34em; height: 0.34em; margin-left: 0.1em; border-radius: 50%; background: var(--ink); vertical-align: 0.12em; animation: wish-blink 1s ease-in-out infinite; }
+  @keyframes wish-blink { 50% { opacity: 0.2; } }
+  .credit { margin: 0 auto; padding: 0 2rem 7vh; max-width: 46rem; text-align: center; font-size: 0.86rem; font-style: italic; color: var(--faint); }
+  @media (prefers-reduced-motion: reduce) { .wish-tok, .wish-caret { animation: none; } }
