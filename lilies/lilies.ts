@@ -16,27 +16,29 @@ export const WISH = [
 export const LILIES: Flora[] = [
   {
     id: "ly",
-    name: "Hoa ly h\u1ed3ng",
-    latin: "Lilium, Oriental hybrid",
-    english: "pink lily",
-    note: "In Vi\u1ec7t Nam it is the flower for good wishes, bought by the stem and carried in by hand. A bunch is never all open at once. The lowest flowers open first and the green buds above them wait their turn, so it goes on blooming for a week or more after it arrives. That is the whole of the wish: not everything at once, a little more every day.",
-    structure: "Five stems leave the same point and climb through their leaves, the middle ones longest, so every head opens at the same height. Each head throws out two flowers and keeps three buds closed above them.",
+    name: "Hoa ly k\u00e9p tr\u1eafng h\u1ed3ng",
+    latin: "Lilium, double Oriental hybrid",
+    english: "double white lily, flushed pink",
+    note: "A double lily is one whose stamens have turned into petals. Where a lily usually has six tepals and six anthers dusted with orange pollen, this one has a dozen or more tepals, layered like a peony, white at the edges and flushing to pink toward the heart, with little or no pollen at all. It is the lily least likely to stain a sheet or trouble a ward, which is why it is the one in this bunch. It still opens slowly, a few flowers at a time, while the last green bud on each stem waits its turn.",
+    structure: "Five stems leave the same point and climb through their leaves, the middle ones longest, so every head opens at the same height. Each head throws out four flowers and keeps one bud closed at the top.",
     axiom: "FFF[--B][-A][A][+A][++B]",
     rules: [
       // each stem climbs a fixed number of leaf pairs, so the heads arrive together
       "A -> FF[+L]FFB",
       "B -> FF[-L]FFC",
       "C -> FF[+L]FFH",
-      // a head: two flowers thrown out to the sides, three buds still closed above them
-      "H -> F[+++FFK][---FFK]FF[++FFFL][--FFFL]FFFL",
+      // a head: four flowers thrown out around the stem, one bud still closed at the top
+      "H -> F[+++FFK][---FFK]FF[++FFFK][--FFFK]FFFL",
     ].join("\n"),
     steps: 5,
     seed: 3,
-    turtle: { angle: 17, taper: 0.9, jitter: 5, tropism: 0.5, leafSize: 4, flowerSize: 5 },
-    flower: { outer: "#df3f7c", heart: "#f1f2b8" },
-    petals: 3,
-    rings: 2,
-    heartScale: 0.24,
+    turtle: { angle: 17, taper: 0.9, jitter: 5, tropism: 0.5, leafSize: 4, flowerSize: 5.2 },
+    // pale blush tepals; the layers deepen toward the middle, and a rose wash sits at the heart
+    flower: { outer: "#eab6c6", heart: "#de8aa6" },
+    // six outer tepals with two more layers set between them: the stamens turned to petals
+    petals: 6,
+    rings: 3,
+    heartScale: 0.42,
     scale: 1,
     minDraw: 10,
   },

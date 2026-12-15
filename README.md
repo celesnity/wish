@@ -1,6 +1,6 @@
 # Lilies, a wish
 
-A get-well page set in the style of Binh Pham's [Digital Plant](https://github.com/pham-tuan-binh/digital-plants). A short wish writes itself in at 100 tokens a second, then a bunch of pink lilies grows on cream paper from the L-system rules printed under it.
+A get-well page set in the style of Binh Pham's [Digital Plant](https://github.com/pham-tuan-binh/digital-plants). A short wish writes itself in at 100 tokens a second, then a bunch of double-flowered white lilies, flushed pink at the heart, grows on cream paper from the L-system rules printed under it.
 
 ## What's here
 
@@ -24,11 +24,11 @@ The bunch comes from these rules, in `lilies/lilies.ts`:
 A -> FF[+L]FFB
 B -> FF[-L]FFC
 C -> FF[+L]FFH
-H -> F[+++FFK][---FFK]FF[++FFFL][--FFFL]FFFL
+H -> F[+++FFK][---FFK]FF[++FFFK][--FFFK]FFFL
 δ = 17°,  n = 5
 ```
 
-`F` is a step of stem, `L` a leaf (also used for the closed buds), and `K` an open flower. `+` and `-` turn by δ, and `[ ]` branch. Five stems leave one point, and their lengths are fixed so the heads open together. Each head has two flowers and three buds above them.
+`F` is a step of stem, `L` a leaf (also used for the closed buds), and `K` an open flower. `+` and `-` turn by δ, and `[ ]` branch. Five stems leave one point, and their lengths are fixed so the heads open together. Each head has four flowers and one bud left closed at the top.
 
 ## Build
 
