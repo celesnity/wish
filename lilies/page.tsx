@@ -18,7 +18,7 @@ export default function Lilies() {
           <Wish paragraphs={WISH} />
           <div className="signature">
             With our warmest regards and heartfelt wishes for a speedy recovery,
-            <p>Eric Nguyen<br />and everyone at Celesnity</p>
+            <p>Eric &amp; Bill<br />and everyone at Celesnity</p>
           </div>
         </div>
         <Plate caption={plant.note}>
