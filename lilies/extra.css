@@ -8,3 +8,7 @@
   .signature { margin-top: 1.5rem; text-align: left; }
   .signature p { margin: 0.7rem 0 0; font-style: italic; }
   @media (max-width: 540px) { .scene-story > p.wish { text-align: left; } }
+  /* Sit the bunch close under the signature. The engine leaves a margin around every drawing, so lift the plate by about that much. */
+  .scene-figure > .fig { margin-top: -4vh; }
+  /* The book's small-screen plate is portrait, but this bunch is a little wider than tall: fit the plate to it, or the spare height opens a gap. */
+  @media (max-width: 48rem) { .scene-figure > .fig { aspect-ratio: 11 / 10; margin-top: -9%; } }

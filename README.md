@@ -8,6 +8,7 @@ A get-well page set in the style of Binh Pham's [Digital Plant](https://github.c
 | --- | --- |
 | `lilies/page.tsx` | The page: heading, wish, then the lily plate, laid out like the book's Tết chapter |
 | `lilies/Wish.tsx` | The wish that streams in, one token every 10 ms |
+| `lilies/WhenReached.tsx` | Holds the lilies back until half the plate is on screen, so they grow in front of the reader |
 | `lilies/lilies.ts` | The wish text and the lily's rules (axiom, rewriting rules, turtle, colours) |
 | `lilies/extra.css` | Styles for the streaming text and the credit line |
 | `lilies/footer.html` | The credit line |

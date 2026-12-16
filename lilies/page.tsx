@@ -2,6 +2,7 @@ import { useState } from "react";
 import FloraFigure from "@/components/FloraFigure";
 import Scene, { PageHead, Plate } from "@/components/Scene";
 import Story from "@/components/Story";
+import WhenReached from "./WhenReached";
 import Wish from "./Wish";
 import { personalLily, WISH } from "./lilies";
 
@@ -22,7 +23,9 @@ export default function Lilies() {
           </div>
         </div>
         <Plate caption={plant.note}>
-          <FloraFigure plant={plant} weight={1.5} />
+          <WhenReached label={plant.name}>
+            <FloraFigure plant={plant} weight={1.5} />
+          </WhenReached>
         </Plate>
       </Scene>
     </Story>
