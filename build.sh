@@ -12,6 +12,8 @@ DP=$(cd "${1:-$SKILL/digital-plants}" && pwd)
 rm -rf "$DP/wish-lilies"; cp -R "$ROOT/lilies" "$DP/wish-lilies"
 "$SKILL/scripts/build.sh" "$DP" wish-lilies/page.tsx "$ROOT/site" "A little garden, just for you" \
   "A personal get-well letter with double white lilies, Christmas wishes and warm hopes for the New Year." \
-  "$ROOT/lilies/extra.css" "$ROOT/lilies/footer.html"
+  "$ROOT/lilies/extra.css"
 rm -rf "$DP/wish-lilies"
+"$ROOT/vendor-react.sh" "$DP"
 python3 "$ROOT/anhNamTran/build.py"
+python3 "$ROOT/pages/build.py"

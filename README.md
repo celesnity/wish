@@ -10,9 +10,13 @@ A get-well page set in the style of Binh Pham's [Digital Plant](https://github.c
 | `lilies/Wish.tsx` | The wish that streams in, one token every 10 ms |
 | `lilies/WhenReached.tsx` | Holds the lilies back until half the plate is on screen, so they grow in front of the reader |
 | `lilies/lilies.ts` | The wish text and the lily's rules (axiom, rewriting rules, turtle, colours) |
-| `lilies/extra.css` | Styles for the streaming text and the credit line |
-| `lilies/footer.html` | The credit line |
-| `site/` | The built page: static files, ready to serve |
+| `lilies/extra.css` | Styles for the streaming text |
+| `data/pages-v5.json` | The holiday wishes, draft v5: 99 people, their openings, the shared bodies and the closings |
+| `pages/build.py` | Writes one page per person to `site/<slug>/`, with that person's text; captions per language are set here |
+| `lilies/card.ts` | Reads a personal page's text, so the same page code serves every card |
+| `data/address.json` | Forms of address (anh, chị, thầy, cô) settled since the sheet, with the evidence for each |
+| `vendor-react.sh` | Bundles React into `site/vendor/`, so the pages need no CDN |
+| `site/` | The built pages: static files, ready to serve |
 | `build.sh` | Builds `site/` |
 | `.claude/skills/digital-plant/` | The Digital Plant skill: how to make pages in the book's style (`SKILL.md`), its build scripts, and Binh Pham's original code in `digital-plants/` (see `UPSTREAM.md`) |
 
@@ -41,13 +45,17 @@ The page uses the book's own components, so it compiles inside Binh Pham's code.
 
 The first run installs that copy's dependencies with `npm ci`. Then the build writes `site/`. To build against another checkout instead, pass its path: `./build.sh path/to/digital-plants`.
 
+Each person's page is `site/<slug>/index.html`, served at `/<slug>`. `/wish-gallery` lists every card with a link, a search box, and a note on the ones whose form of address is still to choose. To change a sign-off for everyone, edit `closings` in `data/pages-v5.json` and rebuild (or run `python3 pages/build.py`).
+
 To view the page, serve `site/`:
 
 ```bash
 python3 -m http.server 8000 --directory site
 ```
 
-React comes from jsDelivr through an import map in `index.html`, so there is no bundler.
+Then open http://localhost:8000/vitalii-247/ for one personal page.
+
+React is served from the site itself: `vendor-react.sh` (run by `build.sh`) bundles the React installed in the Digital Plant copy into `site/vendor/`, and the import map in each `index.html` points there. The pages load nothing from a CDN except the EB Garamond font from Google Fonts.
 
 ## Credit
 
