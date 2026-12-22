@@ -12,7 +12,7 @@ A get-well page set in the style of Binh Pham's [Digital Plant](https://github.c
 | `lilies/lilies.ts` | The wish text and the lily's rules (axiom, rewriting rules, turtle, colours) |
 | `lilies/extra.css` | Styles for the streaming text |
 | `data/pages-v5.json` | The holiday wishes, draft v5: 212 people and teams, the shared letters (one text per language, written out per form of address), the subtitles and the closings |
-| `pages/build.py` | Writes one page per person to `site/<slug>/`, with that person's text; captions per language are set here |
+| `pages/build.py` | Writes one page per Vietnamese card to `site/<slug>/`, and the one English page to `site/christmas-2026/`; captions per language are set here |
 | `lilies/card.ts` | Reads a personal page's text, so the same page code serves every card |
 | `data/address.json` | Forms of address (anh, chị, thầy, cô) settled since the sheet, with the evidence for each |
 | `vendor-react.sh` | Bundles React into `site/vendor/`, so the pages need no CDN |
@@ -46,7 +46,7 @@ The page uses the book's own components, so it compiles inside Binh Pham's code.
 
 The first run installs that copy's dependencies with `npm ci`. Then the build writes `site/`. To build against another checkout instead, pass its path: `./build.sh path/to/digital-plants`.
 
-Each person's page is `site/<slug>/index.html`, served at `/<slug>`. `/wish-gallery` lists every card with a link, a search box, and a note on the ones whose form of address is still to choose. Phone, email and channel columns appear only where the private, git-ignored `site/wish-gallery/contacts.json` exists. To change a sign-off for everyone, edit `closings` in `data/pages-v5.json` and rebuild (or run `python3 pages/build.py`).
+Each Vietnamese card is `site/<slug>/index.html`, served at `/<slug>`. Every English contact gets the same page, `/christmas-2026`. `/wish-gallery` lists every Vietnamese card and the English page with a link, a search box, and a note on the ones whose form of address is still to choose. Phone, email and channel columns appear only where the private, git-ignored `site/wish-gallery/contacts.json` exists. To change a sign-off for everyone, edit `closings` in `data/pages-v5.json` and rebuild (or run `python3 pages/build.py`).
 
 To view the page, serve `site/`:
 
@@ -54,7 +54,7 @@ To view the page, serve `site/`:
 python3 -m http.server 8000 --directory site
 ```
 
-Then open http://localhost:8000/vitalii-247/ for one personal page.
+Then open http://localhost:8000/christmas-2026/ for the English page.
 
 React is served from the site itself: `vendor-react.sh` (run by `build.sh`) bundles the React installed in the Digital Plant copy into `site/vendor/`, and the import map in each `index.html` points there. The pages load nothing from a CDN except the EB Garamond font from Google Fonts.
 

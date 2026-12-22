@@ -1,5 +1,7 @@
 """Write one personal page per person in data/pages-v5.json, at site/<slug>/index.html.
 
+English cards all carry the same letter, so they share one page, site/christmas-2026/.
+
 Each page reuses the built letter page (site/index.html, its code and its lily drawing)
 and carries only its own text, as JSON in <script id="wish-card">. Closings and captions
 live once, here and in the data file, so a change to the sign-off is one edit.
@@ -24,7 +26,8 @@ CAPTION = {
     'vi': 'Hoa ly kép trắng, ửng hồng nơi nhụy.',
     'en': 'Double white lilies, flushed pink at the heart.',
 }
-RESERVED = {'components', 'lib', 'wish-lilies', 'anhNamTran', 'thanh-duy'}
+SHARED_EN = 'christmas-2026'
+RESERVED = {'components', 'lib', 'wish-lilies', 'anhNamTran', 'thanh-duy', SHARED_EN}
 
 base = (site / 'index.html').read_text()
 
@@ -48,7 +51,12 @@ def settle(p, form):
     return p
 
 
-seen, flagged = set(), []
+def write(slug, text):
+    (site / slug).mkdir(exist_ok=True)
+    (site / slug / 'index.html').write_text(text)
+
+
+seen, flagged, english = set(), [], None
 for p in data['people']:
     if p['slug'] in address:
         p = settle(p, address[p['slug']])
@@ -65,6 +73,11 @@ for p in data['people']:
         'closing': [l.strip() for l in data['closings'][p['closing']].split('\n') if l.strip()],
         'caption': CAPTION[lang],
     }
+    if lang == 'en':
+        assert english in (None, card), f'{slug}: its letter differs from the shared English page'
+        if english:
+            continue
+        english, slug = card, SHARED_EN
     blob = json.dumps(card, ensure_ascii=False).replace('</', '<\\/')
     s = base
     s = s.replace('<html lang="en">', f'<html lang="{lang}" data-bouquet="{slug}">')
@@ -74,12 +87,10 @@ for p in data['people']:
     s = s.replace('href="styles.css"', 'href="../styles.css"').replace('src="main.js"', 'src="../main.js"').replace('"./vendor/', '"../vendor/')
     s = s.replace('<div id="root"></div>',
                   f'<script id="wish-card" type="application/json">{blob}</script>\n<div id="root"></div>')
-    out = site / slug
-    out.mkdir(exist_ok=True)
-    (out / 'index.html').write_text(s)
+    write(slug, s)
 
 assert set(address) <= seen, set(address) - seen
-print(f'built {len(seen)} personal pages; {len(flagged)} still to check:')
+print(f'built {len(seen)} cards; {len(flagged)} still to check:')
 print(' '.join(flagged))
 
 
@@ -105,22 +116,26 @@ people = []
 for p in data['people']:
     if p['slug'] in address:
         p = settle(p, address[p['slug']])
-    people.append(p)
+    if LANG[p['lang']] == 'vi':  # English cards are one page, listed once at the top
+        people.append(p)
 missing = sorted(p['slug'] for p in people if p.get('city') not in known)
 assert not missing, f'no region for these cities: {missing}'
 
 
 def row(p):
-    lang = LANG[p['lang']]
     note = (f'<span class="g-check">{html.escape(p["check"])}</span>' if p['check'] else '')
-    tag = '<span class="g-lang">English</span>' if lang == 'en' else ''
     q = ' '.join([p['name'], p['org'], p['city'], p['slug']]).lower()
     return (f'<li data-slug="{p["slug"]}" data-q="{html.escape(q)}">'
-            f'<a href="../{p["slug"]}/" lang="{lang}">{html.escape(p["name"])}{tag}</a>'
+            f'<a href="../{p["slug"]}/" lang="vi">{html.escape(p["name"])}</a>'
             f'<span class="g-org">{html.escape(p["org"])}</span>{note}</li>')
 
 
-sections = []
+sections = [f'''<section><h2>English</h2>
+<ol>
+<li data-slug="{SHARED_EN}" data-q="english {SHARED_EN} christmas everyone">'''
+            f'''<a href="../{SHARED_EN}/" lang="en">A little garden, just for you</a>'''
+            f'''<span class="g-org">One page for everyone who gets the English letter</span></li>
+</ol></section>''']
 for region, cities in REGIONS:
     blocks, n = [], 0
     for city, label in cities:
@@ -161,7 +176,6 @@ page = f'''<!DOCTYPE html>
   .g-n {{ color: var(--faint); letter-spacing: 0; }}
   .g-city + .g-city {{ margin-top: 1.4rem; }}
   h3 {{ margin: 1rem 0 0.2rem; font-size: 1rem; font-weight: 400; font-style: italic; }}
-  .g-lang {{ margin-left: 0.5rem; font-size: 0.8rem; font-style: italic; color: var(--faint); }}
   ol {{ list-style: none; margin: 0; padding: 0; }}
   li {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0.2rem 1.2rem;
     padding: 0.5rem 0; border-bottom: 1px solid var(--hair); }}
@@ -191,7 +205,7 @@ page = f'''<!DOCTYPE html>
 <main>
 <header>
   <h1>Wish gallery</h1>
-  <p class="g-sub">{len(people)} cards: {sum(1 for p in people if LANG[p['lang']] == 'vi')} in Vietnamese, {sum(1 for p in people if LANG[p['lang']] == 'en')} in English. {to_check} still need anh/chị or thầy/cô chosen.</p>
+  <p class="g-sub">{len(people)} Vietnamese cards, and one page shared by all English contacts. {to_check} still need anh/chị or thầy/cô chosen.</p>
   <input class="g-find" type="search" placeholder="Find a name, organisation or city" aria-label="Find a name, organisation or city">
 </header>
 <div class="g-cols" aria-hidden="true"><span>Name</span><span>Organisation</span><span>Phone</span><span>Email</span><span>Existing channel</span></div>
@@ -231,4 +245,4 @@ page = f'''<!DOCTYPE html>
 '''
 (site / GALLERY).mkdir(exist_ok=True)
 (site / GALLERY / 'index.html').write_text(page)
-print(f'built /{GALLERY}/ listing {len(people)} cards')
+print(f'built /{GALLERY}/ listing {len(people)} Vietnamese cards and the shared English page')
