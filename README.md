@@ -17,6 +17,7 @@ A get-well page set in the style of Binh Pham's [Digital Plant](https://github.c
 | `data/address.json` | Forms of address (anh, chị, thầy, cô) settled since the sheet, with the evidence for each |
 | `vendor-react.sh` | Bundles React into `site/vendor/`, so the pages need no CDN |
 | `site/` | The built pages: static files, ready to serve |
+| `birthday/` | Thành Duy's birthday page, served at `/thanh-duy`: the words are in `letter.ts`, and `birthday/build.sh` rebuilds just this page |
 | `build.sh` | Builds `site/` |
 | `.claude/skills/digital-plant/` | The Digital Plant skill: how to make pages in the book's style (`SKILL.md`), its build scripts, and Binh Pham's original code in `digital-plants/` (see `UPSTREAM.md`) |
 

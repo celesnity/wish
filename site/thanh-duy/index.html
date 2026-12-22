@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chúc mừng sinh nhật, Thành Duy</title>
+<meta name="claude:search" content="Vài dòng và một bó hoa từ cả team Celesnity.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { --font-body: "EB Garamond"; }
+  #root { display: contents; }
+  .wish-off { color: transparent; }
+  .wish-tok { animation: wish-ink 0.25s ease both; }
+  @keyframes wish-ink { from { opacity: 0; } to { opacity: 1; } }
+  .wish-caret { display: inline-block; width: 0.34em; height: 0.34em; margin-left: 0.1em; border-radius: 50%; background: var(--ink); vertical-align: 0.12em; animation: wish-blink 1s ease-in-out infinite; }
+  @keyframes wish-blink { 50% { opacity: 0.2; } }
+  @media (prefers-reduced-motion: reduce) { .wish-tok, .wish-caret { animation: none; } }
+  .signature { margin-top: 1.5rem; text-align: left; }
+  .signature p { margin: 0.7rem 0 0; font-style: italic; }
+  @media (max-width: 540px) { .scene-story > p.wish { text-align: left; } }
+  /* Sit the bunch close under the signature. The engine leaves a margin around every drawing, so lift the plate by about that much. */
+  .scene-figure > .fig { margin-top: -4vh; }
+  /* The book's small-screen plate is portrait, but this bunch is a little wider than tall: fit the plate to it, or the spare height opens a gap. */
+  @media (max-width: 48rem) { .scene-figure > .fig { aspect-ratio: 11 / 10; margin-top: -9%; } }
+
+  .wish-make { font: inherit; font-size: 1rem; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; padding: 0.7rem 0.2rem 0.35rem; min-height: 2.75rem; cursor: pointer; }
+  .wish-make:hover { border-bottom-color: var(--ink); }
+  .wish-make:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+  .scene-figure { scroll-margin-bottom: 2.5rem; }
+  .scene-figure.is-waiting { margin-top: 3rem; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "../vendor/react.js",
+    "react/jsx-runtime": "../vendor/react-jsx-runtime.js",
+    "react-dom/client": "../vendor/react-dom-client.js"
+  }
+}
+</script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

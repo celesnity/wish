@@ -1,0 +1,5 @@
+  .wish-make { font: inherit; font-size: 1rem; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; padding: 0.7rem 0.2rem 0.35rem; min-height: 2.75rem; cursor: pointer; }
+  .wish-make:hover { border-bottom-color: var(--ink); }
+  .wish-make:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+  .scene-figure { scroll-margin-bottom: 2.5rem; }
+  .scene-figure.is-waiting { margin-top: 3rem; }
