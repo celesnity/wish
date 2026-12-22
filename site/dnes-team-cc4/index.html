@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="vi" data-bouquet="dnes-team-cc4">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Một khu vườn nhỏ, dành riêng cho quý anh chị</title>
+<meta name="claude:search" content="Gửi Quý DNES, cùng những lời chúc ấm áp nhất cho mùa Giáng sinh và năm mới.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { --font-body: "EB Garamond"; }
+  #root { display: contents; }
+  .wish-off { color: transparent; }
+  .wish-tok { animation: wish-ink 0.25s ease both; }
+  @keyframes wish-ink { from { opacity: 0; } to { opacity: 1; } }
+  .wish-caret { display: inline-block; width: 0.34em; height: 0.34em; margin-left: 0.1em; border-radius: 50%; background: var(--ink); vertical-align: 0.12em; animation: wish-blink 1s ease-in-out infinite; }
+  @keyframes wish-blink { 50% { opacity: 0.2; } }
+  @media (prefers-reduced-motion: reduce) { .wish-tok, .wish-caret { animation: none; } }
+  .signature { margin-top: 1.5rem; text-align: left; }
+  .signature p { margin: 0.7rem 0 0; font-style: italic; }
+  @media (max-width: 540px) { .scene-story > p.wish { text-align: left; } }
+  /* Sit the bunch close under the signature. The engine leaves a margin around every drawing, so lift the plate by about that much. */
+  .scene-figure > .fig { margin-top: -4vh; }
+  /* The book's small-screen plate is portrait, but this bunch is a little wider than tall: fit the plate to it, or the spare height opens a gap. */
+  @media (max-width: 48rem) { .scene-figure > .fig { aspect-ratio: 11 / 10; margin-top: -9%; } }
+
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "../vendor/react.js",
+    "react/jsx-runtime": "../vendor/react-jsx-runtime.js",
+    "react-dom/client": "../vendor/react-dom-client.js"
+  }
+}
+</script>
+</head>
+<body>
+<script id="wish-card" type="application/json">{"lang": "vi", "title": "Một khu vườn nhỏ, dành riêng cho quý anh chị", "subtitle": "Gửi Quý DNES, cùng những lời chúc ấm áp nhất cho mùa Giáng sinh và năm mới.", "paragraphs": ["Nhân dịp cuối năm, Celesnity xin gửi đến quý anh chị những lời chúc ấm áp nhất. Chúc Vườn ươm một năm mới thật nhiều niềm vui cùng các doanh nghiệp trẻ Đà Nẵng.", "Chúng tôi rất muốn được tự tay gửi tặng quý anh chị một bó hoa ly tươi. Nhưng vì chưa thể trao tận tay, chúng tôi đã trồng cho quý anh chị một khu vườn nhỏ của riêng mình. Khu vườn không cần tưới nước, không bao giờ héo, và sẽ luôn ở đây mỗi khi quý anh chị muốn ghé thăm.", "Cách một bông hoa lớn lên cũng thật đẹp. Lặng lẽ, kiên nhẫn, mỗi ngày một chút. Chúng tôi mong năm mới cũng mang đến cho quý anh chị sự lớn lên bền bỉ như thế, cùng những khoảng thời gian thong thả để tận hưởng những gì quý anh chị đã gây dựng.", "Khi Giáng sinh đang đến gần và một năm nữa sắp khép lại, chúng tôi chúc quý anh chị một mùa Giáng sinh thật an lành và một năm mới hạnh phúc. Mong năm mới mang đến cho quý anh chị niềm vui bền lâu và thật nhiều khoảnh khắc đẹp bên những người thân yêu.", "Dù kỳ nghỉ lễ này quý anh chị ở đâu, xin quý anh chị hãy biết rằng tất cả chúng tôi luôn nghĩ đến quý anh chị."], "closing": ["Với lời chào trân trọng và những lời chúc chân thành nhất cho mùa lễ,", "Eric & Bill", "cùng toàn thể đội ngũ Celesnity"], "caption": "Hoa ly kép trắng, ửng hồng nơi nhụy."}</script>
+<div id="root"></div>
+
+<script type="module" src="../main.js"></script>
+</body>
+</html>

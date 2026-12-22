@@ -22,6 +22,9 @@
   h2 { margin: 0 0 0.6rem; font-size: 1.05rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase;
     border-bottom: 1px solid var(--hair); padding-bottom: 0.4rem; }
   .g-n { color: var(--faint); letter-spacing: 0; }
+  .g-city + .g-city { margin-top: 1.4rem; }
+  h3 { margin: 1rem 0 0.2rem; font-size: 1rem; font-weight: 400; font-style: italic; }
+  .g-lang { margin-left: 0.5rem; font-size: 0.8rem; font-style: italic; color: var(--faint); }
   ol { list-style: none; margin: 0; padding: 0; }
   li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0.2rem 1.2rem;
     padding: 0.5rem 0; border-bottom: 1px solid var(--hair); }
@@ -30,121 +33,347 @@
   .g-org { color: var(--faint); font-size: 0.95rem; }
   .g-check { grid-column: 1 / -1; font-size: 0.85rem; font-style: italic; color: #a0522d; }
   .g-none { display: none; margin-top: 2rem; text-align: center; font-style: italic; color: var(--faint); }
+  .g-cols { display: none; }
+  .g-contact { font-size: 0.9rem; overflow-wrap: anywhere; }
+
+  .has-contacts main { max-width: 84rem; }
+  .has-contacts .g-find { max-width: 46rem; margin-inline: auto; }
+  .has-contacts li, .has-contacts .g-cols { display: grid; gap: 0.2rem 1.2rem;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 1.5fr) minmax(0, 1.3fr); }
+  .has-contacts .g-cols { position: sticky; top: 0; z-index: 1; margin-top: 2rem; padding: 0.6rem 0;
+    background: var(--paper); border-bottom: 1px solid var(--rule); font-size: 0.9rem; font-style: italic; color: var(--faint); }
+  li[hidden], .has-contacts li[hidden] { display: none; }
   @media (max-width: 540px) { li { grid-template-columns: 1fr; } }
+  @media (max-width: 800px) {
+    .has-contacts li { grid-template-columns: 1fr; }
+    .has-contacts .g-cols, .g-contact:empty { display: none; }
+  }
 </style>
 </head>
 <body>
 <main>
 <header>
   <h1>Wish gallery</h1>
-  <p class="g-sub">99 cards: 79 in Vietnamese, 20 in English. 0 still need anh/chị or thầy/cô chosen.</p>
-  <input class="g-find" type="search" placeholder="Find a name or organisation" aria-label="Find a name or organisation">
+  <p class="g-sub">208 cards: 112 in Vietnamese, 96 in English. 0 still need anh/chị or thầy/cô chosen.</p>
+  <input class="g-find" type="search" placeholder="Find a name, organisation or city" aria-label="Find a name, organisation or city">
 </header>
-<section><h2>Tiếng Việt <span class="g-n">79</span></h2>
+<div class="g-cols" aria-hidden="true"><span>Name</span><span>Organisation</span><span>Phone</span><span>Email</span><span>Existing channel</span></div>
+<section><h2>Miền Bắc <span class="g-n">10</span></h2>
+<div class="g-city"><h3>Hà Nội <span class="g-n">9</span></h3>
 <ol>
-<li data-q="đậu văn hoàn nestlé vietnam (bông sen factory) hoan-1d9"><a href="../hoan-1d9/" lang="vi">Đậu Văn Hoàn</a><span class="g-org">Nestlé Vietnam (Bông Sen Factory)</span></li>
-<li data-q="huỳnh đăng bảo khoa nestlé vietnam (đồng nai factory) bao-khoa-178"><a href="../bao-khoa-178/" lang="vi">Huỳnh Đăng Bảo Khoa</a><span class="g-org">Nestlé Vietnam (Đồng Nai Factory)</span></li>
-<li data-q="nguyễn thị bích ngọc nestlé vietnam (bình an factory) bich-ngoc-763"><a href="../bich-ngoc-763/" lang="vi">Nguyễn Thị Bích Ngọc</a><span class="g-org">Nestlé Vietnam (Bình An Factory)</span></li>
-<li data-q="phùng tuấn anh celesnity partner (formerly hòa phát group) tuan-anh-721"><a href="../tuan-anh-721/" lang="vi">Phùng Tuấn Anh</a><span class="g-org">Celesnity partner (formerly Hòa Phát Group)</span></li>
-<li data-q="trường nestlé vietnam (trị an factory) truong-c92"><a href="../truong-c92/" lang="vi">Trường</a><span class="g-org">Nestlé Vietnam (Trị An Factory)</span></li>
-<li data-q="trương hoàng phương nestlé vietnam (trị an factory) hoang-phuong-a77"><a href="../hoang-phuong-a77/" lang="vi">Trương Hoàng Phương</a><span class="g-org">Nestlé Vietnam (Trị An Factory)</span></li>
-<li data-q="biên saigon food bien-fb4"><a href="../bien-fb4/" lang="vi">Biên</a><span class="g-org">Saigon Food</span></li>
-<li data-q="đặng thị song hà hakawa laundry song-ha-219"><a href="../song-ha-219/" lang="vi">Đặng Thị Song Hà</a><span class="g-org">Hakawa Laundry</span></li>
-<li data-q="lê quang vũ saigon food quang-vu-1e7"><a href="../quang-vu-1e7/" lang="vi">Lê Quang Vũ</a><span class="g-org">Saigon Food</span></li>
-<li data-q="lưu tấn lộc nestlé vietnam (bình an factory) tan-loc-d08"><a href="../tan-loc-d08/" lang="vi">Lưu Tấn Lộc</a><span class="g-org">Nestlé Vietnam (Bình An Factory)</span></li>
-<li data-q="máy saigon food may-604"><a href="../may-604/" lang="vi">Máy</a><span class="g-org">Saigon Food</span></li>
-<li data-q="siêng saigon food sieng-5ae"><a href="../sieng-5ae/" lang="vi">Siêng</a><span class="g-org">Saigon Food</span></li>
-<li data-q="vũ hoàng huy saigon food hoang-huy-1ff"><a href="../hoang-huy-1ff/" lang="vi">Vũ Hoàng Huy</a><span class="g-org">Saigon Food</span></li>
-<li data-q="nguyễn thị kim anh kasa laundry kim-anh-579"><a href="../kim-anh-579/" lang="vi">Nguyễn Thị Kim Anh</a><span class="g-org">Kasa Laundry</span></li>
-<li data-q="nguyễn văn duy kasa laundry van-duy-dbd"><a href="../van-duy-dbd/" lang="vi">Nguyễn Văn Duy</a><span class="g-org">Kasa Laundry</span></li>
-<li data-q="trần duy tú ngân nestlé vietnam (đồng nai factory) tu-ngan-4ae"><a href="../tu-ngan-4ae/" lang="vi">Trần Duy Tú Ngân</a><span class="g-org">Nestlé Vietnam (Đồng Nai Factory)</span></li>
-<li data-q="thảo takako vietnam thao-5c0"><a href="../thao-5c0/" lang="vi">Thảo</a><span class="g-org">Takako Vietnam</span></li>
-<li data-q="trung hue one food trung-512"><a href="../trung-512/" lang="vi">Trung</a><span class="g-org">Hue One Food</span></li>
-<li data-q="quốc salted-coffee producer, huế quoc-a3e"><a href="../quoc-a3e/" lang="vi">Quốc</a><span class="g-org">Salted-coffee producer, Huế</span></li>
-<li data-q="andy vu five stars laundry andy-vu-3c5"><a href="../andy-vu-3c5/" lang="vi">Andy Vu</a><span class="g-org">Five Stars Laundry</span></li>
-<li data-q="bùi thành đạt tp solar thanh-dat-244"><a href="../thanh-dat-244/" lang="vi">Bùi Thành Đạt</a><span class="g-org">TP Solar</span></li>
-<li data-q="chương van minh huy laundry chuong-9b7"><a href="../chuong-9b7/" lang="vi">Chương</a><span class="g-org">Van Minh Huy Laundry</span></li>
-<li data-q="huy nguyen scavi huy-scavi-593"><a href="../huy-scavi-593/" lang="vi">Huy Nguyen</a><span class="g-org">Scavi</span></li>
-<li data-q="khanh cao scavi (huế) khanh-9c7"><a href="../khanh-9c7/" lang="vi">Khanh Cao</a><span class="g-org">Scavi (Huế)</span></li>
-<li data-q="kim xuân  kim-xuan-cbe"><a href="../kim-xuan-cbe/" lang="vi">Kim Xuân</a><span class="g-org"></span></li>
-<li data-q="nguyễn thanh hiền chilica thanh-hien-950"><a href="../thanh-hien-950/" lang="vi">Nguyễn Thanh Hiền</a><span class="g-org">ChiliCa</span></li>
-<li data-q="nguyễn thanh hùng mid vietnam thanh-hung-4d6"><a href="../thanh-hung-4d6/" lang="vi">Nguyễn Thanh Hùng</a><span class="g-org">MID Vietnam</span></li>
-<li data-q="ruby tran vnf vietnam food ruby-def"><a href="../ruby-def/" lang="vi">Ruby Tran</a><span class="g-org">VNF Vietnam Food</span></li>
-<li data-q="sanh scg vietnam sanh-c69"><a href="../sanh-c69/" lang="vi">Sanh</a><span class="g-org">SCG Vietnam</span></li>
-<li data-q="trâm  tram-559"><a href="../tram-559/" lang="vi">Trâm</a><span class="g-org"></span></li>
-<li data-q="trần văn tưởng bht group van-tuong-228"><a href="../van-tuong-228/" lang="vi">Trần Văn Tưởng</a><span class="g-org">BHT Group</span></li>
-<li data-q="trinh cong qui biowraps cong-qui-11a"><a href="../cong-qui-11a/" lang="vi">Trinh Cong Qui</a><span class="g-org">BioWraps</span></li>
-<li data-q="tuấn probiotics tuan-probiotics-65f"><a href="../tuan-probiotics-65f/" lang="vi">Tuấn</a><span class="g-org">Probiotics</span></li>
-<li data-q="vân anh probiotics van-anh-fea"><a href="../van-anh-fea/" lang="vi">Vân Anh</a><span class="g-org">Probiotics</span></li>
-<li data-q="hồng thắm truyền hình quốc phòng việt nam hong-tham-6ad"><a href="../hong-tham-6ad/" lang="vi">Hồng Thắm</a><span class="g-org">Truyền hình Quốc phòng Việt Nam</span></li>
-<li data-q="thanh trang  thanh-trang-ac3"><a href="../thanh-trang-ac3/" lang="vi">Thanh Trang</a><span class="g-org"></span></li>
-<li data-q="trịnh thông hải báo ảnh việt nam (ttxvn) thong-hai-bc5"><a href="../thong-hai-bc5/" lang="vi">Trịnh Thông Hải</a><span class="g-org">Báo Ảnh Việt Nam (TTXVN)</span></li>
-<li data-q="diệp thế cường sihub (saigon innovation hub) the-cuong-9ff"><a href="../the-cuong-9ff/" lang="vi">Diệp Thế Cường</a><span class="g-org">SIHUB (Saigon Innovation Hub)</span></li>
-<li data-q="ngô đình cường sihub (saigon innovation hub) dinh-cuong-f47"><a href="../dinh-cuong-f47/" lang="vi">Ngô Đình Cường</a><span class="g-org">SIHUB (Saigon Innovation Hub)</span></li>
-<li data-q="nguyễn lâm minh hiếu sihub (saigon innovation hub) minh-hieu-9a3"><a href="../minh-hieu-9a3/" lang="vi">Nguyễn Lâm Minh Hiếu</a><span class="g-org">SIHUB (Saigon Innovation Hub)</span></li>
-<li data-q="nguyễn mạnh tuân sihub (saigon innovation hub) manh-tuan-5ef"><a href="../manh-tuan-5ef/" lang="vi">Nguyễn Mạnh Tuân</a><span class="g-org">SIHUB (Saigon Innovation Hub)</span></li>
-<li data-q="trần hữu nam (andy)  andy-nam-70f"><a href="../andy-nam-70f/" lang="vi">Trần Hữu Nam (Andy)</a><span class="g-org"></span></li>
-<li data-q="nguyễn chí anh khoa  anh-khoa-bd8"><a href="../anh-khoa-bd8/" lang="vi">Nguyễn Chí Anh Khoa</a><span class="g-org"></span></li>
-<li data-q="phí anh tuấn p.a.t consulting phi-anh-tuan-4cd"><a href="../phi-anh-tuan-4cd/" lang="vi">Phí Anh Tuấn</a><span class="g-org">P.A.T Consulting</span></li>
-<li data-q="võ anh thư buildstuff anh-thu-cc2"><a href="../anh-thu-cc2/" lang="vi">Võ Anh Thư</a><span class="g-org">Buildstuff</span></li>
-<li data-q="trần công minh  cong-minh-2a0"><a href="../cong-minh-2a0/" lang="vi">Trần Công Minh</a><span class="g-org"></span></li>
-<li data-q="hải đăng vietnam innovation hub (vih) hai-dang-d00"><a href="../hai-dang-d00/" lang="vi">Hải Đăng</a><span class="g-org">Vietnam Innovation Hub (VIH)</span></li>
-<li data-q="nhi trần vietnam innovation hub (vih) nhi-tran-d5f"><a href="../nhi-tran-d5f/" lang="vi">Nhi Trần</a><span class="g-org">Vietnam Innovation Hub (VIH)</span></li>
-<li data-q="tâm bùi etek tam-bui-74b"><a href="../tam-bui-74b/" lang="vi">Tâm Bùi</a><span class="g-org">ETEK</span></li>
-<li data-q="đan iot việt dan-iot-a5f"><a href="../dan-iot-a5f/" lang="vi">Đan</a><span class="g-org">IoT Việt</span></li>
-<li data-q="lê trí cường iot việt tri-cuong-09c"><a href="../tri-cuong-09c/" lang="vi">Lê Trí Cường</a><span class="g-org">IoT Việt</span></li>
-<li data-q="hiệp sihub (saigon innovation hub) hiep-19e"><a href="../hiep-19e/" lang="vi">Hiệp</a><span class="g-org">SIHUB (Saigon Innovation Hub)</span></li>
-<li data-q="nguyễn hữu hoàng an ninh năng lượng huu-hoang-0d8"><a href="../huu-hoang-0d8/" lang="vi">Nguyễn Hữu Hoàng</a><span class="g-org">An Ninh Năng Lượng</span></li>
-<li data-q="cường hueids cuong-hue-593"><a href="../cuong-hue-593/" lang="vi">Cường</a><span class="g-org">HUEIDS</span></li>
-<li data-q="đặng thị luận sihub (saigon innovation hub) thi-luan-344"><a href="../thi-luan-344/" lang="vi">Đặng Thị Luận</a><span class="g-org">SIHUB (Saigon Innovation Hub)</span></li>
-<li data-q="hoàng thị kim dung genesia ventures kim-dung-beb"><a href="../kim-dung-beb/" lang="vi">Hoàng Thị Kim Dung</a><span class="g-org">Genesia Ventures</span></li>
-<li data-q="nguyễn phương bình epoint/wao phuong-binh-a4b"><a href="../phuong-binh-a4b/" lang="vi">Nguyễn Phương Bình</a><span class="g-org">Epoint/WAO</span></li>
-<li data-q="phạm trần vũ bách khoa university tran-vu-6ff"><a href="../tran-vu-6ff/" lang="vi">Phạm Trần Vũ</a><span class="g-org">Bách Khoa University</span></li>
-<li data-q="thủ  thu-dc8"><a href="../thu-dc8/" lang="vi">Thủ</a><span class="g-org"></span></li>
-<li data-q="thành tran rmit vietnam thanh-rmit-c17"><a href="../thanh-rmit-c17/" lang="vi">Thành Tran</a><span class="g-org">RMIT Vietnam</span></li>
-<li data-q="hieu nguyen thinkzone ventures hieu-thinkzone-54f"><a href="../hieu-thinkzone-54f/" lang="vi">Hieu Nguyen</a><span class="g-org">ThinkZone Ventures</span></li>
-<li data-q="đạt khuyến công đồng nai dat-dong-nai-14f"><a href="../dat-dong-nai-14f/" lang="vi">Đạt</a><span class="g-org">Khuyến Công Đồng Nai</span></li>
-<li data-q="hải huỳnh haieco hai-huynh-fac"><a href="../hai-huynh-fac/" lang="vi">Hải Huỳnh</a><span class="g-org">Haieco</span></li>
-<li data-q="thuy ho sunwah vietnam thuy-ho-124"><a href="../thuy-ho-124/" lang="vi">Thuy Ho</a><span class="g-org">Sunwah Vietnam</span></li>
-<li data-q="huỳnh thanh tùng iti fund thanh-tung-382"><a href="../thanh-tung-382/" lang="vi">Huỳnh Thanh Tùng</a><span class="g-org">ITI Fund</span></li>
-<li data-q="bùi trung hiếu saigontel (soihub) trung-hieu-28c"><a href="../trung-hieu-28c/" lang="vi">Bùi Trung Hiếu</a><span class="g-org">SaigonTel (SoiHub)</span></li>
-<li data-q="alex phan alena energy alex-phan-a65"><a href="../alex-phan-a65/" lang="vi">Alex Phan</a><span class="g-org">Alena Energy</span></li>
-<li data-q="david nguyen nordcham vietnam david-nordcham-a74"><a href="../david-nordcham-a74/" lang="vi">David Nguyen</a><span class="g-org">NordCham Vietnam</span></li>
-<li data-q="jacey pham la french tech vietnam jacey-7df"><a href="../jacey-7df/" lang="vi">Jacey Pham</a><span class="g-org">La French Tech Vietnam</span></li>
-<li data-q="kim ngọc khuyến công đồng nai kim-ngoc-d19"><a href="../kim-ngoc-d19/" lang="vi">Kim Ngọc</a><span class="g-org">Khuyến Công Đồng Nai</span></li>
-<li data-q="lan nhi nguyễn malaysia business chamber vietnam lan-nhi-f16"><a href="../lan-nhi-f16/" lang="vi">Lan Nhi Nguyễn</a><span class="g-org">Malaysia Business Chamber Vietnam</span></li>
-<li data-q="louis cao  louis-a1e"><a href="../louis-a1e/" lang="vi">Louis Cao</a><span class="g-org"></span></li>
-<li data-q="nguyễn thành trung abb robotics thanh-trung-8fa"><a href="../thanh-trung-8fa/" lang="vi">Nguyễn Thành Trung</a><span class="g-org">ABB Robotics</span></li>
-<li data-q="nhat anh innoex nhat-anh-28f"><a href="../nhat-anh-28f/" lang="vi">Nhat Anh</a><span class="g-org">InnoEx</span></li>
-<li data-q="phương anh  phuong-anh-d8d"><a href="../phuong-anh-d8d/" lang="vi">Phương Anh</a><span class="g-org"></span></li>
-<li data-q="thanh tu innoex thanh-tu-aff"><a href="../thanh-tu-aff/" lang="vi">Thanh Tu</a><span class="g-org">InnoEx</span></li>
-<li data-q="tran nguyen anh trung melchers vietnam anh-trung-c8a"><a href="../anh-trung-c8a/" lang="vi">Tran Nguyen Anh Trung</a><span class="g-org">Melchers Vietnam</span></li>
-<li data-q="trần quang hưng hub network quang-hung-f24"><a href="../quang-hung-f24/" lang="vi">Trần Quang Hưng</a><span class="g-org">HUB Network</span></li>
-<li data-q="tú touchstone partners tu-touchstone-9a7"><a href="../tu-touchstone-9a7/" lang="vi">Tú</a><span class="g-org">Touchstone Partners</span></li>
-</ol></section>
-<section><h2>English <span class="g-n">20</span></h2>
+<li data-slug="tuan-anh-721" data-q="phùng tuấn anh celesnity partner (formerly hòa phát group) hanoi tuan-anh-721"><a href="../tuan-anh-721/" lang="vi">Phùng Tuấn Anh</a><span class="g-org">Celesnity partner (formerly Hòa Phát Group)</span></li>
+<li data-slug="hieu-thinkzone-54f" data-q="hieu nguyen thinkzone ventures hanoi hieu-thinkzone-54f"><a href="../hieu-thinkzone-54f/" lang="vi">Hieu Nguyen</a><span class="g-org">ThinkZone Ventures</span></li>
+<li data-slug="chast-c55" data-q="chast martin idec group asia hanoi chast-c55"><a href="../chast-c55/" lang="en">Chast Martin<span class="g-lang">English</span></a><span class="g-org">IDEC Group Asia</span></li>
+<li data-slug="quang-hung-f24" data-q="trần quang hưng hub network hanoi quang-hung-f24"><a href="../quang-hung-f24/" lang="vi">Trần Quang Hưng</a><span class="g-org">HUB Network</span></li>
+<li data-slug="vami-team-bdc" data-q="vami (vietnam association of mechanical industry) (team) vami (vietnam association of mechanical industry) hanoi vami-team-bdc"><a href="../vami-team-bdc/" lang="vi">VAMI (Vietnam Association of Mechanical Industry) (team)</a><span class="g-org">VAMI (Vietnam Association of Mechanical Industry)</span></li>
+<li data-slug="vasi-team-860" data-q="vasi (vietnam association for supporting industries) (team) vasi (vietnam association for supporting industries) hanoi vasi-team-860"><a href="../vasi-team-860/" lang="vi">VASI (Vietnam Association for Supporting Industries) (team)</a><span class="g-org">VASI (Vietnam Association for Supporting Industries)</span></li>
+<li data-slug="nic-team-018" data-q="nic (vietnam national innovation center) (team) nic (vietnam national innovation center) hanoi nic-team-018"><a href="../nic-team-018/" lang="vi">NIC (Vietnam National Innovation Center) (team)</a><span class="g-org">NIC (Vietnam National Innovation Center)</span></li>
+<li data-slug="antv-team-ee5" data-q="antv (truyền hình công an nhân dân) (team) antv (truyền hình công an nhân dân) hanoi antv-team-ee5"><a href="../antv-team-ee5/" lang="vi">ANTV (Truyền hình Công an Nhân dân) (team)</a><span class="g-org">ANTV (Truyền hình Công an Nhân dân)</span></li>
+<li data-slug="admicro-team-d35" data-q="admicro (team) admicro hanoi admicro-team-d35"><a href="../admicro-team-d35/" lang="vi">Admicro (team)</a><span class="g-org">Admicro</span></li>
+</ol></div>
+<div class="g-city"><h3>Hưng Yên <span class="g-n">1</span></h3>
 <ol>
-<li data-q="karl go-pak paper karl-066"><a href="../karl-066/" lang="en">Karl</a><span class="g-org">Go-Pak Paper</span></li>
-<li data-q="wataru nakano isuzu vietnam nakano-07d"><a href="../nakano-07d/" lang="en">Wataru Nakano</a><span class="g-org">Isuzu Vietnam</span></li>
-<li data-q="yeng five stars laundry yeng-76d"><a href="../yeng-76d/" lang="en">Yeng</a><span class="g-org">Five Stars Laundry</span></li>
-<li data-q="pop gianty pop-6b2"><a href="../pop-6b2/" lang="en">Pop</a><span class="g-org">GIANTY</span></li>
-<li data-q="anthony unilume anthony-f6e"><a href="../anthony-f6e/" lang="en">Anthony</a><span class="g-org">Unilume</span></li>
-<li data-q="alexandra smith british consulate general ho chi minh city alexandra-417"><a href="../alexandra-417/" lang="en">Alexandra Smith</a><span class="g-org">British Consulate General Ho Chi Minh City</span></li>
-<li data-q="adam koulaksezian ccifv adam-a51"><a href="../adam-a51/" lang="en">Adam Koulaksezian</a><span class="g-org">CCIFV</span></li>
-<li data-q="agathe bertrand ccifv agathe-f8a"><a href="../agathe-f8a/" lang="en">Agathe Bertrand</a><span class="g-org">CCIFV</span></li>
-<li data-q="alexandre sompheng la french tech vietnam alexandre-b16"><a href="../alexandre-b16/" lang="en">Alexandre Sompheng</a><span class="g-org">La French Tech Vietnam</span></li>
-<li data-q="bastoss titan aviation bastoss-d9a"><a href="../bastoss-d9a/" lang="en">Bastoss</a><span class="g-org">Titan Aviation</span></li>
-<li data-q="bruce long  bruce-e2c"><a href="../bruce-e2c/" lang="en">Bruce Long</a><span class="g-org"></span></li>
-<li data-q="chast martin idec group asia chast-c55"><a href="../chast-c55/" lang="en">Chast Martin</a><span class="g-org">IDEC Group Asia</span></li>
-<li data-q="dixon oh singcham dixon-88d"><a href="../dixon-88d/" lang="en">Dixon Oh</a><span class="g-org">SingCham</span></li>
-<li data-q="doris vietnam ai nexus doris-1e7"><a href="../doris-1e7/" lang="en">Doris</a><span class="g-org">Vietnam AI Nexus</span></li>
-<li data-q="elliott potter business france elliott-9ba"><a href="../elliott-9ba/" lang="en">Elliott Potter</a><span class="g-org">Business France</span></li>
-<li data-q="javier carda spanish chamber of commerce in vietnam javier-a2b"><a href="../javier-a2b/" lang="en">Javier Carda</a><span class="g-org">Spanish Chamber of Commerce in Vietnam</span></li>
-<li data-q="ning liu  ning-ee0"><a href="../ning-ee0/" lang="en">Ning Liu</a><span class="g-org"></span></li>
-<li data-q="tingxi tan six one four labs tingxi-da5"><a href="../tingxi-da5/" lang="en">Tingxi Tan</a><span class="g-org">Six One Four Labs</span></li>
-<li data-q="vitalii ishchenko remex global payment services jsc vitalii-247"><a href="../vitalii-247/" lang="en">Vitalii Ishchenko</a><span class="g-org">Remex Global Payment Services JSC</span></li>
-<li data-q="kosuke takehara remex global payment services jsc takehara-809"><a href="../takehara-809/" lang="en">Kosuke Takehara</a><span class="g-org">Remex Global Payment Services JSC</span></li>
-</ol></section>
+<li data-slug="hanvet-team-cb7" data-q="hanvet vietnam (team) hanvet vietnam hưng yên hanvet-team-cb7"><a href="../hanvet-team-cb7/" lang="vi">Hanvet Vietnam (team)</a><span class="g-org">Hanvet Vietnam</span></li>
+</ol></div>
+</section>
+<section><h2>Miền Trung <span class="g-n">11</span></h2>
+<div class="g-city"><h3>Huế <span class="g-n">4</span></h3>
+<ol>
+<li data-slug="trung-512" data-q="trung hue one food huế trung-512"><a href="../trung-512/" lang="vi">Trung</a><span class="g-org">Hue One Food</span></li>
+<li data-slug="quoc-a3e" data-q="quốc salted-coffee producer, huế huế quoc-a3e"><a href="../quoc-a3e/" lang="vi">Quốc</a><span class="g-org">Salted-coffee producer, Huế</span></li>
+<li data-slug="cuong-hue-593" data-q="cường hueids huế cuong-hue-593"><a href="../cuong-hue-593/" lang="vi">Cường</a><span class="g-org">HUEIDS</span></li>
+<li data-slug="dac-san-kinh-do-team-01f" data-q="đặc sản kinh đô (team) đặc sản kinh đô huế dac-san-kinh-do-team-01f"><a href="../dac-san-kinh-do-team-01f/" lang="vi">Đặc Sản Kinh Đô (team)</a><span class="g-org">Đặc Sản Kinh Đô</span></li>
+</ol></div>
+<div class="g-city"><h3>Đà Nẵng <span class="g-n">7</span></h3>
+<ol>
+<li data-slug="song-ha-219" data-q="đặng thị song hà hakawa laundry đà nẵng song-ha-219"><a href="../song-ha-219/" lang="vi">Đặng Thị Song Hà</a><span class="g-org">Hakawa Laundry</span></li>
+<li data-slug="chuong-9b7" data-q="chương van minh huy laundry đà nẵng chuong-9b7"><a href="../chuong-9b7/" lang="vi">Chương</a><span class="g-org">Van Minh Huy Laundry</span></li>
+<li data-slug="dised-team-5af" data-q="dised (viện nghiên cứu phát triển kinh tế - xã hội đà nẵng) (team) dised (viện nghiên cứu phát triển kinh tế - xã hội đà nẵng) đà nẵng dised-team-5af"><a href="../dised-team-5af/" lang="vi">DISED (Viện Nghiên cứu Phát triển Kinh tế - Xã hội Đà Nẵng) (team)</a><span class="g-org">DISED (Viện Nghiên cứu Phát triển Kinh tế - Xã hội Đà Nẵng)</span></li>
+<li data-slug="dnes-team-cc4" data-q="dnes (vườn ươm doanh nghiệp đà nẵng) (team) dnes (vườn ươm doanh nghiệp đà nẵng) đà nẵng dnes-team-cc4"><a href="../dnes-team-cc4/" lang="vi">DNES (Vườn ươm Doanh nghiệp Đà Nẵng) (team)</a><span class="g-org">DNES (Vườn ươm Doanh nghiệp Đà Nẵng)</span></li>
+<li data-slug="dseza-team-9ab" data-q="dseza (ban quản lý khu công nghệ cao và các khu công nghiệp đà nẵng) (team) dseza (ban quản lý khu công nghệ cao và các khu công nghiệp đà nẵng) đà nẵng dseza-team-9ab"><a href="../dseza-team-9ab/" lang="vi">DSEZA (Ban Quản lý Khu công nghệ cao và các khu công nghiệp Đà Nẵng) (team)</a><span class="g-org">DSEZA (Ban Quản lý Khu công nghệ cao và các khu công nghiệp Đà Nẵng)</span></li>
+<li data-slug="ipa-danang-team-ad3" data-q="ipa danang (ban xúc tiến và hỗ trợ đầu tư đà nẵng) (team) ipa danang (ban xúc tiến và hỗ trợ đầu tư đà nẵng) đà nẵng ipa-danang-team-ad3"><a href="../ipa-danang-team-ad3/" lang="vi">IPA Danang (Ban Xúc tiến và Hỗ trợ Đầu tư Đà Nẵng) (team)</a><span class="g-org">IPA Danang (Ban Xúc tiến và Hỗ trợ Đầu tư Đà Nẵng)</span></li>
+<li data-slug="dissc-team-884" data-q="dissc (đổi mới sáng tạo đà nẵng) (team) dissc (đổi mới sáng tạo đà nẵng) đà nẵng dissc-team-884"><a href="../dissc-team-884/" lang="vi">DISSC (Đổi Mới Sáng Tạo Đà Nẵng) (team)</a><span class="g-org">DISSC (Đổi Mới Sáng Tạo Đà Nẵng)</span></li>
+</ol></div>
+</section>
+<section><h2>Miền Nam <span class="g-n">116</span></h2>
+<div class="g-city"><h3>TP. Hồ Chí Minh <span class="g-n">109</span></h3>
+<ol>
+<li data-slug="hoan-1d9" data-q="đậu văn hoàn nestlé vietnam (bông sen factory) ho chi minh city hoan-1d9"><a href="../hoan-1d9/" lang="vi">Đậu Văn Hoàn</a><span class="g-org">Nestlé Vietnam (Bông Sen Factory)</span></li>
+<li data-slug="bao-khoa-178" data-q="huỳnh đăng bảo khoa nestlé vietnam (đồng nai factory) ho chi minh city bao-khoa-178"><a href="../bao-khoa-178/" lang="vi">Huỳnh Đăng Bảo Khoa</a><span class="g-org">Nestlé Vietnam (Đồng Nai Factory)</span></li>
+<li data-slug="bich-ngoc-763" data-q="nguyễn thị bích ngọc nestlé vietnam (bình an factory) ho chi minh city bich-ngoc-763"><a href="../bich-ngoc-763/" lang="vi">Nguyễn Thị Bích Ngọc</a><span class="g-org">Nestlé Vietnam (Bình An Factory)</span></li>
+<li data-slug="truong-c92" data-q="trường nestlé vietnam (trị an factory) ho chi minh city truong-c92"><a href="../truong-c92/" lang="vi">Trường</a><span class="g-org">Nestlé Vietnam (Trị An Factory)</span></li>
+<li data-slug="hoang-phuong-a77" data-q="trương hoàng phương nestlé vietnam (trị an factory) ho chi minh city hoang-phuong-a77"><a href="../hoang-phuong-a77/" lang="vi">Trương Hoàng Phương</a><span class="g-org">Nestlé Vietnam (Trị An Factory)</span></li>
+<li data-slug="bien-fb4" data-q="biên saigon food ho chi minh city bien-fb4"><a href="../bien-fb4/" lang="vi">Biên</a><span class="g-org">Saigon Food</span></li>
+<li data-slug="quang-vu-1e7" data-q="lê quang vũ saigon food ho chi minh city quang-vu-1e7"><a href="../quang-vu-1e7/" lang="vi">Lê Quang Vũ</a><span class="g-org">Saigon Food</span></li>
+<li data-slug="tan-loc-d08" data-q="lưu tấn lộc nestlé vietnam (bình an factory) ho chi minh city tan-loc-d08"><a href="../tan-loc-d08/" lang="vi">Lưu Tấn Lộc</a><span class="g-org">Nestlé Vietnam (Bình An Factory)</span></li>
+<li data-slug="may-604" data-q="máy saigon food ho chi minh city may-604"><a href="../may-604/" lang="vi">Máy</a><span class="g-org">Saigon Food</span></li>
+<li data-slug="sieng-5ae" data-q="siêng saigon food ho chi minh city sieng-5ae"><a href="../sieng-5ae/" lang="vi">Siêng</a><span class="g-org">Saigon Food</span></li>
+<li data-slug="hoang-huy-1ff" data-q="vũ hoàng huy saigon food ho chi minh city hoang-huy-1ff"><a href="../hoang-huy-1ff/" lang="vi">Vũ Hoàng Huy</a><span class="g-org">Saigon Food</span></li>
+<li data-slug="tu-ngan-4ae" data-q="trần duy tú ngân nestlé vietnam (đồng nai factory) ho chi minh city tu-ngan-4ae"><a href="../tu-ngan-4ae/" lang="vi">Trần Duy Tú Ngân</a><span class="g-org">Nestlé Vietnam (Đồng Nai Factory)</span></li>
+<li data-slug="thao-5c0" data-q="thảo takako vietnam ho chi minh city thao-5c0"><a href="../thao-5c0/" lang="vi">Thảo</a><span class="g-org">Takako Vietnam</span></li>
+<li data-slug="nakano-07d" data-q="wataru nakano isuzu vietnam ho chi minh city nakano-07d"><a href="../nakano-07d/" lang="en">Wataru Nakano<span class="g-lang">English</span></a><span class="g-org">Isuzu Vietnam</span></li>
+<li data-slug="andy-vu-3c5" data-q="andy vu five stars laundry ho chi minh city andy-vu-3c5"><a href="../andy-vu-3c5/" lang="vi">Andy Vu</a><span class="g-org">Five Stars Laundry</span></li>
+<li data-slug="thanh-dat-244" data-q="bùi thành đạt tp solar ho chi minh city thanh-dat-244"><a href="../thanh-dat-244/" lang="vi">Bùi Thành Đạt</a><span class="g-org">TP Solar</span></li>
+<li data-slug="kim-xuan-cbe" data-q="kim xuân  ho chi minh city kim-xuan-cbe"><a href="../kim-xuan-cbe/" lang="vi">Kim Xuân</a><span class="g-org"></span></li>
+<li data-slug="thanh-hien-950" data-q="nguyễn thanh hiền chilica ho chi minh city thanh-hien-950"><a href="../thanh-hien-950/" lang="vi">Nguyễn Thanh Hiền</a><span class="g-org">ChiliCa</span></li>
+<li data-slug="thanh-hung-4d6" data-q="nguyễn thanh hùng mid vietnam ho chi minh city thanh-hung-4d6"><a href="../thanh-hung-4d6/" lang="vi">Nguyễn Thanh Hùng</a><span class="g-org">MID Vietnam</span></li>
+<li data-slug="ruby-def" data-q="ruby tran vnf vietnam food ho chi minh city ruby-def"><a href="../ruby-def/" lang="vi">Ruby Tran</a><span class="g-org">VNF Vietnam Food</span></li>
+<li data-slug="sanh-c69" data-q="sanh scg vietnam ho chi minh city sanh-c69"><a href="../sanh-c69/" lang="vi">Sanh</a><span class="g-org">SCG Vietnam</span></li>
+<li data-slug="tram-559" data-q="trâm  ho chi minh city tram-559"><a href="../tram-559/" lang="vi">Trâm</a><span class="g-org"></span></li>
+<li data-slug="van-tuong-228" data-q="trần văn tưởng bht group ho chi minh city van-tuong-228"><a href="../van-tuong-228/" lang="vi">Trần Văn Tưởng</a><span class="g-org">BHT Group</span></li>
+<li data-slug="cong-qui-11a" data-q="trinh cong qui biowraps ho chi minh city cong-qui-11a"><a href="../cong-qui-11a/" lang="vi">Trinh Cong Qui</a><span class="g-org">BioWraps</span></li>
+<li data-slug="tuan-probiotics-65f" data-q="tuấn probiotics ho chi minh city tuan-probiotics-65f"><a href="../tuan-probiotics-65f/" lang="vi">Tuấn</a><span class="g-org">Probiotics</span></li>
+<li data-slug="van-anh-fea" data-q="vân anh probiotics ho chi minh city van-anh-fea"><a href="../van-anh-fea/" lang="vi">Vân Anh</a><span class="g-org">Probiotics</span></li>
+<li data-slug="yeng-76d" data-q="yeng five stars laundry ho chi minh city yeng-76d"><a href="../yeng-76d/" lang="en">Yeng<span class="g-lang">English</span></a><span class="g-org">Five Stars Laundry</span></li>
+<li data-slug="hong-tham-6ad" data-q="hồng thắm truyền hình quốc phòng việt nam ho chi minh city hong-tham-6ad"><a href="../hong-tham-6ad/" lang="vi">Hồng Thắm</a><span class="g-org">Truyền hình Quốc phòng Việt Nam</span></li>
+<li data-slug="thanh-trang-ac3" data-q="thanh trang  ho chi minh city thanh-trang-ac3"><a href="../thanh-trang-ac3/" lang="vi">Thanh Trang</a><span class="g-org"></span></li>
+<li data-slug="thong-hai-bc5" data-q="trịnh thông hải báo ảnh việt nam (ttxvn) ho chi minh city thong-hai-bc5"><a href="../thong-hai-bc5/" lang="vi">Trịnh Thông Hải</a><span class="g-org">Báo Ảnh Việt Nam (TTXVN)</span></li>
+<li data-slug="the-cuong-9ff" data-q="diệp thế cường sihub (saigon innovation hub) ho chi minh city the-cuong-9ff"><a href="../the-cuong-9ff/" lang="vi">Diệp Thế Cường</a><span class="g-org">SIHUB (Saigon Innovation Hub)</span></li>
+<li data-slug="dinh-cuong-f47" data-q="ngô đình cường sihub (saigon innovation hub) ho chi minh city dinh-cuong-f47"><a href="../dinh-cuong-f47/" lang="vi">Ngô Đình Cường</a><span class="g-org">SIHUB (Saigon Innovation Hub)</span></li>
+<li data-slug="minh-hieu-9a3" data-q="nguyễn lâm minh hiếu sihub (saigon innovation hub) ho chi minh city minh-hieu-9a3"><a href="../minh-hieu-9a3/" lang="vi">Nguyễn Lâm Minh Hiếu</a><span class="g-org">SIHUB (Saigon Innovation Hub)</span></li>
+<li data-slug="manh-tuan-5ef" data-q="nguyễn mạnh tuân sihub (saigon innovation hub) ho chi minh city manh-tuan-5ef"><a href="../manh-tuan-5ef/" lang="vi">Nguyễn Mạnh Tuân</a><span class="g-org">SIHUB (Saigon Innovation Hub)</span></li>
+<li data-slug="andy-nam-70f" data-q="trần hữu nam (andy)  ho chi minh city andy-nam-70f"><a href="../andy-nam-70f/" lang="vi">Trần Hữu Nam (Andy)</a><span class="g-org"></span></li>
+<li data-slug="anh-khoa-bd8" data-q="nguyễn chí anh khoa  ho chi minh city anh-khoa-bd8"><a href="../anh-khoa-bd8/" lang="vi">Nguyễn Chí Anh Khoa</a><span class="g-org"></span></li>
+<li data-slug="phi-anh-tuan-4cd" data-q="phí anh tuấn p.a.t consulting ho chi minh city phi-anh-tuan-4cd"><a href="../phi-anh-tuan-4cd/" lang="vi">Phí Anh Tuấn</a><span class="g-org">P.A.T Consulting</span></li>
+<li data-slug="anh-thu-cc2" data-q="võ anh thư buildstuff ho chi minh city anh-thu-cc2"><a href="../anh-thu-cc2/" lang="vi">Võ Anh Thư</a><span class="g-org">Buildstuff</span></li>
+<li data-slug="pop-6b2" data-q="pop gianty ho chi minh city pop-6b2"><a href="../pop-6b2/" lang="en">Pop<span class="g-lang">English</span></a><span class="g-org">GIANTY</span></li>
+<li data-slug="cong-minh-2a0" data-q="trần công minh  ho chi minh city cong-minh-2a0"><a href="../cong-minh-2a0/" lang="vi">Trần Công Minh</a><span class="g-org"></span></li>
+<li data-slug="hai-dang-d00" data-q="hải đăng vietnam innovation hub (vih) ho chi minh city hai-dang-d00"><a href="../hai-dang-d00/" lang="vi">Hải Đăng</a><span class="g-org">Vietnam Innovation Hub (VIH)</span></li>
+<li data-slug="nhi-tran-d5f" data-q="nhi trần vietnam innovation hub (vih) ho chi minh city nhi-tran-d5f"><a href="../nhi-tran-d5f/" lang="vi">Nhi Trần</a><span class="g-org">Vietnam Innovation Hub (VIH)</span></li>
+<li data-slug="anthony-f6e" data-q="anthony unilume ho chi minh city anthony-f6e"><a href="../anthony-f6e/" lang="en">Anthony<span class="g-lang">English</span></a><span class="g-org">Unilume</span></li>
+<li data-slug="tam-bui-74b" data-q="tâm bùi etek ho chi minh city tam-bui-74b"><a href="../tam-bui-74b/" lang="vi">Tâm Bùi</a><span class="g-org">ETEK</span></li>
+<li data-slug="dan-iot-a5f" data-q="đan iot việt ho chi minh city dan-iot-a5f"><a href="../dan-iot-a5f/" lang="vi">Đan</a><span class="g-org">IoT Việt</span></li>
+<li data-slug="tri-cuong-09c" data-q="lê trí cường iot việt ho chi minh city tri-cuong-09c"><a href="../tri-cuong-09c/" lang="vi">Lê Trí Cường</a><span class="g-org">IoT Việt</span></li>
+<li data-slug="hiep-19e" data-q="hiệp sihub (saigon innovation hub) ho chi minh city hiep-19e"><a href="../hiep-19e/" lang="vi">Hiệp</a><span class="g-org">SIHUB (Saigon Innovation Hub)</span></li>
+<li data-slug="huu-hoang-0d8" data-q="nguyễn hữu hoàng an ninh năng lượng ho chi minh city huu-hoang-0d8"><a href="../huu-hoang-0d8/" lang="vi">Nguyễn Hữu Hoàng</a><span class="g-org">An Ninh Năng Lượng</span></li>
+<li data-slug="thi-luan-344" data-q="đặng thị luận sihub (saigon innovation hub) ho chi minh city thi-luan-344"><a href="../thi-luan-344/" lang="vi">Đặng Thị Luận</a><span class="g-org">SIHUB (Saigon Innovation Hub)</span></li>
+<li data-slug="kim-dung-beb" data-q="hoàng thị kim dung genesia ventures ho chi minh city kim-dung-beb"><a href="../kim-dung-beb/" lang="vi">Hoàng Thị Kim Dung</a><span class="g-org">Genesia Ventures</span></li>
+<li data-slug="phuong-binh-a4b" data-q="nguyễn phương bình epoint/wao ho chi minh city phuong-binh-a4b"><a href="../phuong-binh-a4b/" lang="vi">Nguyễn Phương Bình</a><span class="g-org">Epoint/WAO</span></li>
+<li data-slug="tran-vu-6ff" data-q="phạm trần vũ bách khoa university ho chi minh city tran-vu-6ff"><a href="../tran-vu-6ff/" lang="vi">Phạm Trần Vũ</a><span class="g-org">Bách Khoa University</span></li>
+<li data-slug="thu-dc8" data-q="thủ  ho chi minh city thu-dc8"><a href="../thu-dc8/" lang="vi">Thủ</a><span class="g-org"></span></li>
+<li data-slug="thanh-rmit-c17" data-q="thành tran rmit vietnam ho chi minh city thanh-rmit-c17"><a href="../thanh-rmit-c17/" lang="vi">Thành Tran</a><span class="g-org">RMIT Vietnam</span></li>
+<li data-slug="hai-huynh-fac" data-q="hải huỳnh haieco ho chi minh city hai-huynh-fac"><a href="../hai-huynh-fac/" lang="vi">Hải Huỳnh</a><span class="g-org">Haieco</span></li>
+<li data-slug="alexandra-417" data-q="alexandra smith british consulate general ho chi minh city ho chi minh city alexandra-417"><a href="../alexandra-417/" lang="en">Alexandra Smith<span class="g-lang">English</span></a><span class="g-org">British Consulate General Ho Chi Minh City</span></li>
+<li data-slug="thuy-ho-124" data-q="thuy ho sunwah vietnam ho chi minh city thuy-ho-124"><a href="../thuy-ho-124/" lang="vi">Thuy Ho</a><span class="g-org">Sunwah Vietnam</span></li>
+<li data-slug="thanh-tung-382" data-q="huỳnh thanh tùng iti fund ho chi minh city thanh-tung-382"><a href="../thanh-tung-382/" lang="vi">Huỳnh Thanh Tùng</a><span class="g-org">ITI Fund</span></li>
+<li data-slug="adam-a51" data-q="adam koulaksezian ccifv ho chi minh city adam-a51"><a href="../adam-a51/" lang="en">Adam Koulaksezian<span class="g-lang">English</span></a><span class="g-org">CCIFV</span></li>
+<li data-slug="trung-hieu-28c" data-q="bùi trung hiếu saigontel (soihub) ho chi minh city trung-hieu-28c"><a href="../trung-hieu-28c/" lang="vi">Bùi Trung Hiếu</a><span class="g-org">SaigonTel (SoiHub)</span></li>
+<li data-slug="agathe-f8a" data-q="agathe bertrand ccifv ho chi minh city agathe-f8a"><a href="../agathe-f8a/" lang="en">Agathe Bertrand<span class="g-lang">English</span></a><span class="g-org">CCIFV</span></li>
+<li data-slug="alexandre-b16" data-q="alexandre sompheng la french tech vietnam ho chi minh city alexandre-b16"><a href="../alexandre-b16/" lang="en">Alexandre Sompheng<span class="g-lang">English</span></a><span class="g-org">La French Tech Vietnam</span></li>
+<li data-slug="alex-phan-a65" data-q="alex phan alena energy ho chi minh city alex-phan-a65"><a href="../alex-phan-a65/" lang="vi">Alex Phan</a><span class="g-org">Alena Energy</span></li>
+<li data-slug="bastoss-d9a" data-q="bastoss titan aviation ho chi minh city bastoss-d9a"><a href="../bastoss-d9a/" lang="en">Bastoss<span class="g-lang">English</span></a><span class="g-org">Titan Aviation</span></li>
+<li data-slug="bruce-e2c" data-q="bruce long  ho chi minh city bruce-e2c"><a href="../bruce-e2c/" lang="en">Bruce Long<span class="g-lang">English</span></a><span class="g-org"></span></li>
+<li data-slug="david-nordcham-a74" data-q="david nguyen nordcham vietnam ho chi minh city david-nordcham-a74"><a href="../david-nordcham-a74/" lang="vi">David Nguyen</a><span class="g-org">NordCham Vietnam</span></li>
+<li data-slug="dixon-88d" data-q="dixon oh singcham ho chi minh city dixon-88d"><a href="../dixon-88d/" lang="en">Dixon Oh<span class="g-lang">English</span></a><span class="g-org">SingCham</span></li>
+<li data-slug="doris-1e7" data-q="doris vietnam ai nexus ho chi minh city doris-1e7"><a href="../doris-1e7/" lang="en">Doris<span class="g-lang">English</span></a><span class="g-org">Vietnam AI Nexus</span></li>
+<li data-slug="elliott-9ba" data-q="elliott potter business france ho chi minh city elliott-9ba"><a href="../elliott-9ba/" lang="en">Elliott Potter<span class="g-lang">English</span></a><span class="g-org">Business France</span></li>
+<li data-slug="jacey-7df" data-q="jacey pham la french tech vietnam ho chi minh city jacey-7df"><a href="../jacey-7df/" lang="vi">Jacey Pham</a><span class="g-org">La French Tech Vietnam</span></li>
+<li data-slug="javier-a2b" data-q="javier carda spanish chamber of commerce in vietnam ho chi minh city javier-a2b"><a href="../javier-a2b/" lang="en">Javier Carda<span class="g-lang">English</span></a><span class="g-org">Spanish Chamber of Commerce in Vietnam</span></li>
+<li data-slug="lan-nhi-f16" data-q="lan nhi nguyễn malaysia business chamber vietnam ho chi minh city lan-nhi-f16"><a href="../lan-nhi-f16/" lang="vi">Lan Nhi Nguyễn</a><span class="g-org">Malaysia Business Chamber Vietnam</span></li>
+<li data-slug="louis-a1e" data-q="louis cao  ho chi minh city louis-a1e"><a href="../louis-a1e/" lang="vi">Louis Cao</a><span class="g-org"></span></li>
+<li data-slug="thanh-trung-8fa" data-q="nguyễn thành trung abb robotics ho chi minh city thanh-trung-8fa"><a href="../thanh-trung-8fa/" lang="vi">Nguyễn Thành Trung</a><span class="g-org">ABB Robotics</span></li>
+<li data-slug="nhat-anh-28f" data-q="nhat anh innoex ho chi minh city nhat-anh-28f"><a href="../nhat-anh-28f/" lang="vi">Nhat Anh</a><span class="g-org">InnoEx</span></li>
+<li data-slug="ning-ee0" data-q="ning liu  ho chi minh city ning-ee0"><a href="../ning-ee0/" lang="en">Ning Liu<span class="g-lang">English</span></a><span class="g-org"></span></li>
+<li data-slug="phuong-anh-d8d" data-q="phương anh  ho chi minh city phuong-anh-d8d"><a href="../phuong-anh-d8d/" lang="vi">Phương Anh</a><span class="g-org"></span></li>
+<li data-slug="thanh-tu-aff" data-q="thanh tu innoex ho chi minh city thanh-tu-aff"><a href="../thanh-tu-aff/" lang="vi">Thanh Tu</a><span class="g-org">InnoEx</span></li>
+<li data-slug="tingxi-da5" data-q="tingxi tan six one four labs ho chi minh city tingxi-da5"><a href="../tingxi-da5/" lang="en">Tingxi Tan<span class="g-lang">English</span></a><span class="g-org">Six One Four Labs</span></li>
+<li data-slug="anh-trung-c8a" data-q="tran nguyen anh trung melchers vietnam ho chi minh city anh-trung-c8a"><a href="../anh-trung-c8a/" lang="vi">Tran Nguyen Anh Trung</a><span class="g-org">Melchers Vietnam</span></li>
+<li data-slug="tu-touchstone-9a7" data-q="tú touchstone partners ho chi minh city tu-touchstone-9a7"><a href="../tu-touchstone-9a7/" lang="vi">Tú</a><span class="g-org">Touchstone Partners</span></li>
+<li data-slug="vitalii-247" data-q="vitalii ishchenko remex global payment services jsc ho chi minh city vitalii-247"><a href="../vitalii-247/" lang="en">Vitalii Ishchenko<span class="g-lang">English</span></a><span class="g-org">Remex Global Payment Services JSC</span></li>
+<li data-slug="takehara-809" data-q="kosuke takehara remex global payment services jsc ho chi minh city takehara-809"><a href="../takehara-809/" lang="en">Kosuke Takehara<span class="g-lang">English</span></a><span class="g-org">Remex Global Payment Services JSC</span></li>
+<li data-slug="trang-workflow-f05" data-q="trang nguyen workflow ho chi minh city trang-workflow-f05"><a href="../trang-workflow-f05/" lang="vi">Trang Nguyen</a><span class="g-org">Workflow</span></li>
+<li data-slug="julien-simcel-548" data-q="julien simcel ho chi minh city julien-simcel-548"><a href="../julien-simcel-548/" lang="en">Julien<span class="g-lang">English</span></a><span class="g-org">Simcel</span></li>
+<li data-slug="acecook-team-b89" data-q="acecook (team) acecook ho chi minh city acecook-team-b89"><a href="../acecook-team-b89/" lang="vi">Acecook (team)</a><span class="g-org">Acecook</span></li>
+<li data-slug="inox-thanh-phat-team-594" data-q="inox thành phát (team) inox thành phát ho chi minh city inox-thanh-phat-team-594"><a href="../inox-thanh-phat-team-594/" lang="vi">Inox Thành Phát (team)</a><span class="g-org">Inox Thành Phát</span></li>
+<li data-slug="nmn-tan-hiep-team-5e6" data-q="city water plant tân hiệp (team) city water plant tân hiệp ho chi minh city nmn-tan-hiep-team-5e6"><a href="../nmn-tan-hiep-team-5e6/" lang="vi">City Water Plant Tân Hiệp (team)</a><span class="g-org">City Water Plant Tân Hiệp</span></li>
+<li data-slug="nmn-thu-duc-team-6b5" data-q="city water plant thủ đức (team) city water plant thủ đức ho chi minh city nmn-thu-duc-team-6b5"><a href="../nmn-thu-duc-team-6b5/" lang="vi">City Water Plant Thủ Đức (team)</a><span class="g-org">City Water Plant Thủ Đức</span></li>
+<li data-slug="dongfeng-an-suong-team-ecc" data-q="dongfeng an sương (team) dongfeng an sương ho chi minh city dongfeng-an-suong-team-ecc"><a href="../dongfeng-an-suong-team-ecc/" lang="vi">Dongfeng An Sương (team)</a><span class="g-org">Dongfeng An Sương</span></li>
+<li data-slug="sawaco-team-8b5" data-q="sawaco (team) sawaco ho chi minh city sawaco-team-8b5"><a href="../sawaco-team-8b5/" lang="vi">Sawaco (team)</a><span class="g-org">Sawaco</span></li>
+<li data-slug="so-khcn-hcm-team-df8" data-q="sở khoa học và công nghệ tp.hcm (team) sở khoa học và công nghệ tp.hcm ho chi minh city so-khcn-hcm-team-df8"><a href="../so-khcn-hcm-team-df8/" lang="vi">Sở Khoa học và Công nghệ TP.HCM (team)</a><span class="g-org">Sở Khoa học và Công nghệ TP.HCM</span></li>
+<li data-slug="quy-khcn-hcm-team-b65" data-q="quỹ phát triển khoa học, công nghệ và đổi mới sáng tạo tp.hcm (team) quỹ phát triển khoa học, công nghệ và đổi mới sáng tạo tp.hcm ho chi minh city quy-khcn-hcm-team-b65"><a href="../quy-khcn-hcm-team-b65/" lang="vi">Quỹ Phát triển Khoa học, Công nghệ và Đổi mới sáng tạo TP.HCM (team)</a><span class="g-org">Quỹ Phát triển Khoa học, Công nghệ và Đổi mới sáng tạo TP.HCM</span></li>
+<li data-slug="beyondpilot-team-953" data-q="beyondpilot (team) beyondpilot ho chi minh city beyondpilot-team-953"><a href="../beyondpilot-team-953/" lang="en">BeyondPilot (team)<span class="g-lang">English</span></a><span class="g-org">BeyondPilot</span></li>
+<li data-slug="co-khi-mien-nam-team-519" data-q="cơ khí chế tạo miền nam (team) cơ khí chế tạo miền nam ho chi minh city co-khi-mien-nam-team-519"><a href="../co-khi-mien-nam-team-519/" lang="vi">Cơ Khí Chế Tạo Miền Nam (team)</a><span class="g-org">Cơ Khí Chế Tạo Miền Nam</span></li>
+<li data-slug="vifc-team-18d" data-q="vietnam international financial centre (vifc) (team) vietnam international financial centre (vifc) ho chi minh city vifc-team-18d"><a href="../vifc-team-18d/" lang="vi">Vietnam International Financial Centre (VIFC) (team)</a><span class="g-org">Vietnam International Financial Centre (VIFC)</span></li>
+<li data-slug="itpc-team-a0b" data-q="itpc (hcmc investment and trade promotion centre) (team) itpc (hcmc investment and trade promotion centre) ho chi minh city itpc-team-a0b"><a href="../itpc-team-a0b/" lang="vi">ITPC (HCMC Investment and Trade Promotion Centre) (team)</a><span class="g-org">ITPC (HCMC Investment and Trade Promotion Centre)</span></li>
+<li data-slug="shtp-team-d97" data-q="shtp (saigon hi-tech park) (team) shtp (saigon hi-tech park) ho chi minh city shtp-team-d97"><a href="../shtp-team-d97/" lang="vi">SHTP (Saigon Hi-Tech Park) (team)</a><span class="g-org">SHTP (Saigon Hi-Tech Park)</span></li>
+<li data-slug="do-ventures-team-5e6" data-q="do ventures (team) do ventures ho chi minh city do-ventures-team-5e6"><a href="../do-ventures-team-5e6/" lang="en">Do Ventures (team)<span class="g-lang">English</span></a><span class="g-org">Do Ventures</span></li>
+<li data-slug="cyberagent-capital-team-f76" data-q="cyberagent capital (team) cyberagent capital ho chi minh city cyberagent-capital-team-f76"><a href="../cyberagent-capital-team-f76/" lang="en">CyberAgent Capital (team)<span class="g-lang">English</span></a><span class="g-org">CyberAgent Capital</span></li>
+<li data-slug="agritra-team-c12" data-q="agritra (team) agritra ho chi minh city agritra-team-c12"><a href="../agritra-team-c12/" lang="vi">Agritra (team)</a><span class="g-org">Agritra</span></li>
+<li data-slug="becamex-team-ab6" data-q="becamex (team) becamex ho chi minh city becamex-team-ab6"><a href="../becamex-team-ab6/" lang="vi">Becamex (team)</a><span class="g-org">Becamex</span></li>
+<li data-slug="britcham-team-260" data-q="britcham vietnam (team) britcham vietnam ho chi minh city britcham-team-260"><a href="../britcham-team-260/" lang="en">Britcham Vietnam (team)<span class="g-lang">English</span></a><span class="g-org">Britcham Vietnam</span></li>
+<li data-slug="csid-team-ed8" data-q="csid (hcmc center of supporting industries development) (team) csid (hcmc center of supporting industries development) ho chi minh city csid-team-ed8"><a href="../csid-team-ed8/" lang="vi">CSID (HCMC Center of Supporting Industries Development) (team)</a><span class="g-org">CSID (HCMC Center of Supporting Industries Development)</span></li>
+<li data-slug="cuc-nang-luong-team-17d" data-q="cục năng lượng tphcm (team) cục năng lượng tphcm ho chi minh city cuc-nang-luong-team-17d"><a href="../cuc-nang-luong-team-17d/" lang="vi">Cục Năng lượng TPHCM (team)</a><span class="g-org">Cục Năng lượng TPHCM</span></li>
+<li data-slug="quantum-energy-team-de9" data-q="quantum energy (team) quantum energy ho chi minh city quantum-energy-team-de9"><a href="../quantum-energy-team-de9/" lang="vi">Quantum Energy (team)</a><span class="g-org">Quantum Energy</span></li>
+<li data-slug="thuan-tien-team-2e9" data-q="thuận tiến (team) thuận tiến ho chi minh city thuan-tien-team-2e9"><a href="../thuan-tien-team-2e9/" lang="vi">Thuận Tiến (team)</a><span class="g-org">Thuận Tiến</span></li>
+<li data-slug="nghien-ai-team-719" data-q="nghiên ai (team) nghiên ai ho chi minh city nghien-ai-team-719"><a href="../nghien-ai-team-719/" lang="vi">Nghiên AI (team)</a><span class="g-org">Nghiên AI</span></li>
+<li data-slug="vtv-team-498" data-q="vtv (team) vtv ho chi minh city vtv-team-498"><a href="../vtv-team-498/" lang="vi">VTV (team)</a><span class="g-org">VTV</span></li>
+</ol></div>
+<div class="g-city"><h3>Đồng Nai <span class="g-n">4</span></h3>
+<ol>
+<li data-slug="huy-scavi-593" data-q="huy nguyen scavi đồng nai huy-scavi-593"><a href="../huy-scavi-593/" lang="vi">Huy Nguyen</a><span class="g-org">Scavi</span></li>
+<li data-slug="khanh-9c7" data-q="khanh cao scavi (huế) đồng nai khanh-9c7"><a href="../khanh-9c7/" lang="vi">Khanh Cao</a><span class="g-org">Scavi (Huế)</span></li>
+<li data-slug="dat-dong-nai-14f" data-q="đạt khuyến công đồng nai đồng nai dat-dong-nai-14f"><a href="../dat-dong-nai-14f/" lang="vi">Đạt</a><span class="g-org">Khuyến Công Đồng Nai</span></li>
+<li data-slug="kim-ngoc-d19" data-q="kim ngọc khuyến công đồng nai đồng nai kim-ngoc-d19"><a href="../kim-ngoc-d19/" lang="vi">Kim Ngọc</a><span class="g-org">Khuyến Công Đồng Nai</span></li>
+</ol></div>
+<div class="g-city"><h3>Bình Dương <span class="g-n">1</span></h3>
+<ol>
+<li data-slug="karl-066" data-q="karl go-pak paper bình dương karl-066"><a href="../karl-066/" lang="en">Karl<span class="g-lang">English</span></a><span class="g-org">Go-Pak Paper</span></li>
+</ol></div>
+<div class="g-city"><h3>Phú Quốc <span class="g-n">2</span></h3>
+<ol>
+<li data-slug="kim-anh-579" data-q="nguyễn thị kim anh kasa laundry phú quốc kim-anh-579"><a href="../kim-anh-579/" lang="vi">Nguyễn Thị Kim Anh</a><span class="g-org">Kasa Laundry</span></li>
+<li data-slug="van-duy-dbd" data-q="nguyễn văn duy kasa laundry phú quốc van-duy-dbd"><a href="../van-duy-dbd/" lang="vi">Nguyễn Văn Duy</a><span class="g-org">Kasa Laundry</span></li>
+</ol></div>
+</section>
+<section><h2>Châu Á <span class="g-n">7</span></h2>
+<div class="g-city"><h3>Singapore <span class="g-n">5</span></h3>
+<ol>
+<li data-slug="gin-teo-832" data-q="teo moh gin  singapore gin-teo-832"><a href="../gin-teo-832/" lang="en">Teo Moh Gin<span class="g-lang">English</span></a><span class="g-org"></span></li>
+<li data-slug="anh-nguyen-vertex-554" data-q="anh nguyen vertex ventures (sea &amp; india) singapore anh-nguyen-vertex-554"><a href="../anh-nguyen-vertex-554/" lang="en">Anh Nguyen<span class="g-lang">English</span></a><span class="g-org">Vertex Ventures (SEA &amp; India)</span></li>
+<li data-slug="b-tan-52c" data-q="b. tan vertex ventures (sea &amp; india) singapore b-tan-52c"><a href="../b-tan-52c/" lang="en">B. Tan<span class="g-lang">English</span></a><span class="g-org">Vertex Ventures (SEA &amp; India)</span></li>
+<li data-slug="chris-le-e9e" data-q="chris le wavemaker partners singapore chris-le-e9e"><a href="../chris-le-e9e/" lang="en">Chris Le<span class="g-lang">English</span></a><span class="g-org">Wavemaker Partners</span></li>
+<li data-slug="vincent-mady-74e" data-q="vincent mady  singapore vincent-mady-74e"><a href="../vincent-mady-74e/" lang="en">Vincent Mady<span class="g-lang">English</span></a><span class="g-org"></span></li>
+</ol></div>
+<div class="g-city"><h3>Hong Kong <span class="g-n">1</span></h3>
+<ol>
+<li data-slug="bridgelux-team-fdd" data-q="bridgelux (team) bridgelux hong kong bridgelux-team-fdd"><a href="../bridgelux-team-fdd/" lang="en">Bridgelux (team)<span class="g-lang">English</span></a><span class="g-org">Bridgelux</span></li>
+</ol></div>
+<div class="g-city"><h3>Taipei <span class="g-n">1</span></h3>
+<ol>
+<li data-slug="taiwania-hive-team-af1" data-q="taiwania hive (team) taiwania hive taipei taiwania-hive-team-af1"><a href="../taiwania-hive-team-af1/" lang="en">Taiwania Hive (team)<span class="g-lang">English</span></a><span class="g-org">Taiwania Hive</span></li>
+</ol></div>
+</section>
+<section><h2>Châu Âu <span class="g-n">36</span></h2>
+<div class="g-city"><h3>London <span class="g-n">23</span></h3>
+<ol>
+<li data-slug="mark-greenhouse-31e" data-q="mark greenhouse levantar london mark-greenhouse-31e"><a href="../mark-greenhouse-31e/" lang="en">Mark Greenhouse<span class="g-lang">English</span></a><span class="g-org">Levantar</span></li>
+<li data-slug="alan-platt-a89" data-q="alan platt  london alan-platt-a89"><a href="../alan-platt-a89/" lang="en">Alan Platt<span class="g-lang">English</span></a><span class="g-org"></span></li>
+<li data-slug="scott-duncan-3af" data-q="scott duncan  london scott-duncan-3af"><a href="../scott-duncan-3af/" lang="en">Scott Duncan<span class="g-lang">English</span></a><span class="g-org"></span></li>
+<li data-slug="claire-mongeau-59f" data-q="claire mongeau identity.vc london claire-mongeau-59f"><a href="../claire-mongeau-59f/" lang="en">Claire Mongeau<span class="g-lang">English</span></a><span class="g-org">identity.vc</span></li>
+<li data-slug="robbie-mckendrick-058" data-q="robbie mckendrick identity.vc london robbie-mckendrick-058"><a href="../robbie-mckendrick-058/" lang="en">Robbie McKendrick<span class="g-lang">English</span></a><span class="g-org">identity.vc</span></li>
+<li data-slug="camilla-dolan-e63" data-q="camilla dolan eka ventures london camilla-dolan-e63"><a href="../camilla-dolan-e63/" lang="en">Camilla Dolan<span class="g-lang">English</span></a><span class="g-org">Eka Ventures</span></li>
+<li data-slug="dan-loveless-f75" data-q="dan loveless eka ventures london dan-loveless-f75"><a href="../dan-loveless-f75/" lang="en">Dan Loveless<span class="g-lang">English</span></a><span class="g-org">Eka Ventures</span></li>
+<li data-slug="j-baker-558" data-q="j. baker amadeus capital partners london j-baker-558"><a href="../j-baker-558/" lang="en">J. Baker<span class="g-lang">English</span></a><span class="g-org">Amadeus Capital Partners</span></li>
+<li data-slug="karine-davies-af5" data-q="karine davies ukri (uk research and innovation) london karine-davies-af5"><a href="../karine-davies-af5/" lang="en">Karine Davies<span class="g-lang">English</span></a><span class="g-org">UKRI (UK Research and Innovation)</span></li>
+<li data-slug="maeve-crowley-c1c" data-q="maeve crowley smedvig ventures london maeve-crowley-c1c"><a href="../maeve-crowley-c1c/" lang="en">Maeve Crowley<span class="g-lang">English</span></a><span class="g-org">Smedvig Ventures</span></li>
+<li data-slug="toby-palmer-f30" data-q="toby palmer mercuri vc london toby-palmer-f30"><a href="../toby-palmer-f30/" lang="en">Toby Palmer<span class="g-lang">English</span></a><span class="g-org">Mercuri VC</span></li>
+<li data-slug="eagle-labs-team-745" data-q="barclays eagle labs (team) barclays eagle labs london eagle-labs-team-745"><a href="../eagle-labs-team-745/" lang="en">Barclays Eagle Labs (team)<span class="g-lang">English</span></a><span class="g-org">Barclays Eagle Labs</span></li>
+<li data-slug="kcl-team-2e7" data-q="king&#x27;s college london (team) king&#x27;s college london london kcl-team-2e7"><a href="../kcl-team-2e7/" lang="en">King&#x27;s College London (team)<span class="g-lang">English</span></a><span class="g-org">King&#x27;s College London</span></li>
+<li data-slug="natwest-accelerator-team-c42" data-q="natwest accelerator (team) natwest accelerator london natwest-accelerator-team-c42"><a href="../natwest-accelerator-team-c42/" lang="en">NatWest Accelerator (team)<span class="g-lang">English</span></a><span class="g-org">NatWest Accelerator</span></li>
+<li data-slug="bessemer-team-647" data-q="bessemer venture partners (team) bessemer venture partners london bessemer-team-647"><a href="../bessemer-team-647/" lang="en">Bessemer Venture Partners (team)<span class="g-lang">English</span></a><span class="g-org">Bessemer Venture Partners</span></li>
+<li data-slug="general-catalyst-team-e9d" data-q="general catalyst (team) general catalyst london general-catalyst-team-e9d"><a href="../general-catalyst-team-e9d/" lang="en">General Catalyst (team)<span class="g-lang">English</span></a><span class="g-org">General Catalyst</span></li>
+<li data-slug="lightspeed-team-eaf" data-q="lightspeed venture partners (team) lightspeed venture partners london lightspeed-team-eaf"><a href="../lightspeed-team-eaf/" lang="en">Lightspeed Venture Partners (team)<span class="g-lang">English</span></a><span class="g-org">Lightspeed Venture Partners</span></li>
+<li data-slug="sequoia-europe-team-16d" data-q="sequoia capital (europe) (team) sequoia capital (europe) london sequoia-europe-team-16d"><a href="../sequoia-europe-team-16d/" lang="en">Sequoia Capital (Europe) (team)<span class="g-lang">English</span></a><span class="g-org">Sequoia Capital (Europe)</span></li>
+<li data-slug="blue-wire-team-7a5" data-q="blue wire capital (team) blue wire capital london blue-wire-team-7a5"><a href="../blue-wire-team-7a5/" lang="en">Blue Wire Capital (team)<span class="g-lang">English</span></a><span class="g-org">Blue Wire Capital</span></li>
+<li data-slug="backed-vc-team-dd7" data-q="backed vc (team) backed vc london backed-vc-team-dd7"><a href="../backed-vc-team-dd7/" lang="en">Backed VC (team)<span class="g-lang">English</span></a><span class="g-org">Backed VC</span></li>
+<li data-slug="digital-catapult-team-628" data-q="digital catapult (team) digital catapult london digital-catapult-team-628"><a href="../digital-catapult-team-628/" lang="en">Digital Catapult (team)<span class="g-lang">English</span></a><span class="g-org">Digital Catapult</span></li>
+<li data-slug="innovate-uk-team-a1f" data-q="innovate uk (team) innovate uk london innovate-uk-team-a1f"><a href="../innovate-uk-team-a1f/" lang="en">Innovate UK (team)<span class="g-lang">English</span></a><span class="g-org">Innovate UK</span></li>
+<li data-slug="seedcamp-team-a43" data-q="seedcamp (team) seedcamp london seedcamp-team-a43"><a href="../seedcamp-team-a43/" lang="en">Seedcamp (team)<span class="g-lang">English</span></a><span class="g-org">Seedcamp</span></li>
+</ol></div>
+<div class="g-city"><h3>Cambridge <span class="g-n">1</span></h3>
+<ol>
+<li data-slug="cambridge-team-f48" data-q="university of cambridge (team) university of cambridge cambridge cambridge-team-f48"><a href="../cambridge-team-f48/" lang="en">University of Cambridge (team)<span class="g-lang">English</span></a><span class="g-org">University of Cambridge</span></li>
+</ol></div>
+<div class="g-city"><h3>Birmingham <span class="g-n">1</span></h3>
+<ol>
+<li data-slug="hvm-catapult-team-17b" data-q="high value manufacturing catapult (team) high value manufacturing catapult birmingham hvm-catapult-team-17b"><a href="../hvm-catapult-team-17b/" lang="en">High Value Manufacturing Catapult (team)<span class="g-lang">English</span></a><span class="g-org">High Value Manufacturing Catapult</span></li>
+</ol></div>
+<div class="g-city"><h3>Nottingham <span class="g-n">1</span></h3>
+<ol>
+<li data-slug="ady-nottingham-team-4c9" data-q="ady nottingham factory (team) ady nottingham factory nottingham ady-nottingham-team-4c9"><a href="../ady-nottingham-team-4c9/" lang="en">Ady Nottingham Factory (team)<span class="g-lang">English</span></a><span class="g-org">Ady Nottingham Factory</span></li>
+</ol></div>
+<div class="g-city"><h3>Paris <span class="g-n">2</span></h3>
+<ol>
+<li data-slug="yannick-meriguet-a8b" data-q="yannick mériguet beagle consulting paris yannick-meriguet-a8b"><a href="../yannick-meriguet-a8b/" lang="en">Yannick Mériguet<span class="g-lang">English</span></a><span class="g-org">Beagle Consulting</span></li>
+<li data-slug="richard-wavex-c1a" data-q="richard wave-x vc paris richard-wavex-c1a"><a href="../richard-wavex-c1a/" lang="en">Richard<span class="g-lang">English</span></a><span class="g-org">WaVe-X VC</span></li>
+</ol></div>
+<div class="g-city"><h3>Brussels <span class="g-n">2</span></h3>
+<ol>
+<li data-slug="dg-grow-team-f86" data-q="dg grow (team) dg grow brussels dg-grow-team-f86"><a href="../dg-grow-team-f86/" lang="en">DG GROW (team)<span class="g-lang">English</span></a><span class="g-org">DG GROW</span></li>
+<li data-slug="edihs-team-08b" data-q="european digital innovation hubs (edihs) (team) european digital innovation hubs (edihs) brussels edihs-team-08b"><a href="../edihs-team-08b/" lang="en">European Digital Innovation Hubs (EDIHs) (team)<span class="g-lang">English</span></a><span class="g-org">European Digital Innovation Hubs (EDIHs)</span></li>
+</ol></div>
+<div class="g-city"><h3>Stuttgart <span class="g-n">2</span></h3>
+<ol>
+<li data-slug="jeff-yu-d4c" data-q="jeff yu bosch ventures stuttgart jeff-yu-d4c"><a href="../jeff-yu-d4c/" lang="en">Jeff Yu<span class="g-lang">English</span></a><span class="g-org">Bosch Ventures</span></li>
+<li data-slug="ruslan-bekbulatov-e86" data-q="ruslan bekbulatov bosch ventures stuttgart ruslan-bekbulatov-e86"><a href="../ruslan-bekbulatov-e86/" lang="en">Ruslan Bekbulatov<span class="g-lang">English</span></a><span class="g-org">Bosch Ventures</span></li>
+</ol></div>
+<div class="g-city"><h3>Munich <span class="g-n">1</span></h3>
+<ol>
+<li data-slug="lorenz-huml-c48" data-q="lorenz huml  munich lorenz-huml-c48"><a href="../lorenz-huml-c48/" lang="en">Lorenz Huml<span class="g-lang">English</span></a><span class="g-org"></span></li>
+</ol></div>
+<div class="g-city"><h3>Madrid <span class="g-n">1</span></h3>
+<ol>
+<li data-slug="fabio-morellato-ba4" data-q="fabio morellato  madrid fabio-morellato-ba4"><a href="../fabio-morellato-ba4/" lang="en">Fabio Morellato<span class="g-lang">English</span></a><span class="g-org"></span></li>
+</ol></div>
+<div class="g-city"><h3>Lisbon <span class="g-n">1</span></h3>
+<ol>
+<li data-slug="margarida-oliveira-43a" data-q="margarida oliveira faber lisbon margarida-oliveira-43a"><a href="../margarida-oliveira-43a/" lang="en">Margarida Oliveira<span class="g-lang">English</span></a><span class="g-org">Faber</span></li>
+</ol></div>
+<div class="g-city"><h3>Vilnius <span class="g-n">1</span></h3>
+<ol>
+<li data-slug="kotryna-e52" data-q="kotryna contrarian ventures vilnius kotryna-e52"><a href="../kotryna-e52/" lang="en">Kotryna<span class="g-lang">English</span></a><span class="g-org">Contrarian Ventures</span></li>
+</ol></div>
+</section>
+<section><h2>Bắc Mỹ <span class="g-n">28</span></h2>
+<div class="g-city"><h3>San Francisco <span class="g-n">14</span></h3>
+<ol>
+<li data-slug="marcus-wong-3d4" data-q="marcus wong llama ventures san francisco marcus-wong-3d4"><a href="../marcus-wong-3d4/" lang="en">Marcus Wong<span class="g-lang">English</span></a><span class="g-org">Llama Ventures</span></li>
+<li data-slug="august-kallstrom-6ae" data-q="august källström the residency san francisco august-kallstrom-6ae"><a href="../august-kallstrom-6ae/" lang="en">August Källström<span class="g-lang">English</span></a><span class="g-org">The Residency</span></li>
+<li data-slug="aaron-pickard-6c9" data-q="aaron pickard mfv partners san francisco aaron-pickard-6c9"><a href="../aaron-pickard-6c9/" lang="en">Aaron Pickard<span class="g-lang">English</span></a><span class="g-org">MFV Partners</span></li>
+<li data-slug="petr-vinograd-19a" data-q="petr vinograd s16vc san francisco petr-vinograd-19a"><a href="../petr-vinograd-19a/" lang="en">Petr Vinograd<span class="g-lang">English</span></a><span class="g-org">s16vc</span></li>
+<li data-slug="omair-k-348" data-q="omair k. lvlup ventures san francisco omair-k-348"><a href="../omair-k-348/" lang="en">Omair K.<span class="g-lang">English</span></a><span class="g-org">LvlUp Ventures</span></li>
+<li data-slug="julian-counihan-e29" data-q="julian counihan schematic ventures san francisco julian-counihan-e29"><a href="../julian-counihan-e29/" lang="en">Julian Counihan<span class="g-lang">English</span></a><span class="g-org">Schematic Ventures</span></li>
+<li data-slug="ryan-solaris-7cf" data-q="ryan solaris venture partners san francisco ryan-solaris-7cf"><a href="../ryan-solaris-7cf/" lang="en">Ryan<span class="g-lang">English</span></a><span class="g-org">Solaris Venture Partners</span></li>
+<li data-slug="sush-10ten-8f0" data-q="sush 10ten ventures san francisco sush-10ten-8f0"><a href="../sush-10ten-8f0/" lang="en">Sush<span class="g-lang">English</span></a><span class="g-org">10Ten Ventures</span></li>
+<li data-slug="conviction-team-322" data-q="conviction (team) conviction san francisco conviction-team-322"><a href="../conviction-team-322/" lang="en">Conviction (team)<span class="g-lang">English</span></a><span class="g-org">Conviction</span></li>
+<li data-slug="emc-team-aba" data-q="emc (emcap.com) (team) emc (emcap.com) san francisco emc-team-aba"><a href="../emc-team-aba/" lang="en">EMC (emcap.com) (team)<span class="g-lang">English</span></a><span class="g-org">EMC (emcap.com)</span></li>
+<li data-slug="founders-fund-team-1fb" data-q="founders fund (team) founders fund san francisco founders-fund-team-1fb"><a href="../founders-fund-team-1fb/" lang="en">Founders Fund (team)<span class="g-lang">English</span></a><span class="g-org">Founders Fund</span></li>
+<li data-slug="inn-vc-team-8a6" data-q="inn vc (team) inn vc san francisco inn-vc-team-8a6"><a href="../inn-vc-team-8a6/" lang="en">INN VC (team)<span class="g-lang">English</span></a><span class="g-org">INN VC</span></li>
+<li data-slug="root-ventures-team-212" data-q="root ventures (team) root ventures san francisco root-ventures-team-212"><a href="../root-ventures-team-212/" lang="en">Root Ventures (team)<span class="g-lang">English</span></a><span class="g-org">Root Ventures</span></li>
+<li data-slug="south-park-commons-team-cfa" data-q="south park commons (team) south park commons san francisco south-park-commons-team-cfa"><a href="../south-park-commons-team-cfa/" lang="en">South Park Commons (team)<span class="g-lang">English</span></a><span class="g-org">South Park Commons</span></li>
+</ol></div>
+<div class="g-city"><h3>Palo Alto <span class="g-n">3</span></h3>
+<ol>
+<li data-slug="rasheed-auguste-433" data-q="rasheed auguste playground global palo alto rasheed-auguste-433"><a href="../rasheed-auguste-433/" lang="en">Rasheed Auguste<span class="g-lang">English</span></a><span class="g-org">Playground Global</span></li>
+<li data-slug="foundation-capital-team-119" data-q="foundation capital (team) foundation capital palo alto foundation-capital-team-119"><a href="../foundation-capital-team-119/" lang="en">Foundation Capital (team)<span class="g-lang">English</span></a><span class="g-org">Foundation Capital</span></li>
+<li data-slug="pear-vc-team-0d8" data-q="pear vc (team) pear vc palo alto pear-vc-team-0d8"><a href="../pear-vc-team-0d8/" lang="en">Pear VC (team)<span class="g-lang">English</span></a><span class="g-org">Pear VC</span></li>
+</ol></div>
+<div class="g-city"><h3>Menlo Park <span class="g-n">3</span></h3>
+<ol>
+<li data-slug="felicis-team-bf8" data-q="felicis (team) felicis menlo park felicis-team-bf8"><a href="../felicis-team-bf8/" lang="en">Felicis (team)<span class="g-lang">English</span></a><span class="g-org">Felicis</span></li>
+<li data-slug="khosla-team-8cd" data-q="khosla ventures (team) khosla ventures menlo park khosla-team-8cd"><a href="../khosla-team-8cd/" lang="en">Khosla Ventures (team)<span class="g-lang">English</span></a><span class="g-org">Khosla Ventures</span></li>
+<li data-slug="mayfield-team-095" data-q="mayfield (team) mayfield menlo park mayfield-team-095"><a href="../mayfield-team-095/" lang="en">Mayfield (team)<span class="g-lang">English</span></a><span class="g-org">Mayfield</span></li>
+</ol></div>
+<div class="g-city"><h3>Stanford <span class="g-n">1</span></h3>
+<ol>
+<li data-slug="leonidas-guibas-854" data-q="leonidas guibas stanford university stanford leonidas-guibas-854"><a href="../leonidas-guibas-854/" lang="en">Leonidas Guibas<span class="g-lang">English</span></a><span class="g-org">Stanford University</span></li>
+</ol></div>
+<div class="g-city"><h3>Mountain View <span class="g-n">1</span></h3>
+<ol>
+<li data-slug="bmw-i-ventures-team-d59" data-q="bmw i ventures (team) bmw i ventures mountain view bmw-i-ventures-team-d59"><a href="../bmw-i-ventures-team-d59/" lang="en">BMW i Ventures (team)<span class="g-lang">English</span></a><span class="g-org">BMW i Ventures</span></li>
+</ol></div>
+<div class="g-city"><h3>Los Altos <span class="g-n">1</span></h3>
+<ol>
+<li data-slug="foothill-ventures-team-ee0" data-q="foothill ventures (team) foothill ventures los altos foothill-ventures-team-ee0"><a href="../foothill-ventures-team-ee0/" lang="en">Foothill Ventures (team)<span class="g-lang">English</span></a><span class="g-org">Foothill Ventures</span></li>
+</ol></div>
+<div class="g-city"><h3>Santa Clara <span class="g-n">1</span></h3>
+<ol>
+<li data-slug="nvidia-team-011" data-q="nvidia (team) nvidia santa clara nvidia-team-011"><a href="../nvidia-team-011/" lang="en">NVIDIA (team)<span class="g-lang">English</span></a><span class="g-org">NVIDIA</span></li>
+</ol></div>
+<div class="g-city"><h3>Seattle <span class="g-n">1</span></h3>
+<ol>
+<li data-slug="ken-forster-753" data-q="ken forster momenta vc seattle ken-forster-753"><a href="../ken-forster-753/" lang="en">Ken Forster<span class="g-lang">English</span></a><span class="g-org">Momenta VC</span></li>
+</ol></div>
+<div class="g-city"><h3>Redmond <span class="g-n">1</span></h3>
+<ol>
+<li data-slug="robert-ness-5b9" data-q="robert osazuwa ness  redmond robert-ness-5b9"><a href="../robert-ness-5b9/" lang="en">Robert Osazuwa Ness<span class="g-lang">English</span></a><span class="g-org"></span></li>
+</ol></div>
+<div class="g-city"><h3>Toronto <span class="g-n">2</span></h3>
+<ol>
+<li data-slug="kurtis-1fb" data-q="kurtis  toronto kurtis-1fb"><a href="../kurtis-1fb/" lang="en">Kurtis<span class="g-lang">English</span></a><span class="g-org"></span></li>
+<li data-slug="radical-ventures-team-41b" data-q="radical ventures (team) radical ventures toronto radical-ventures-team-41b"><a href="../radical-ventures-team-41b/" lang="en">Radical Ventures (team)<span class="g-lang">English</span></a><span class="g-org">Radical Ventures</span></li>
+</ol></div>
+</section>
 <p class="g-none">No card matches.</p>
 </main>
 <script>
@@ -154,8 +383,25 @@
   find.addEventListener('input', () => {
     const q = fold(find.value.trim()); let shown = 0;
     for (const [li, text] of rows) { const on = text.includes(q); li.hidden = !on; shown += on; }
-    document.querySelectorAll('section').forEach(s => s.hidden = !s.querySelector('li:not([hidden])'));
+    document.querySelectorAll('.g-city, section').forEach(s => s.hidden = !s.querySelector('li:not([hidden])'));
     none.style.display = shown ? 'none' : 'block';
+  });
+  // Private columns: only where contacts.json sits beside this page.
+  fetch('contacts.json').then(r => r.ok ? r.json() : null).catch(() => null).then(contacts => {
+    if (!contacts) return;
+    for (const row of rows) {
+      const [li] = row, c = contacts[li.dataset.slug] || {};
+      const cells = ['phone', 'email', 'channel'].map(k => {
+        const cell = document.createElement('span');
+        cell.className = 'g-contact';
+        cell.textContent = c[k] || '';
+        return cell;
+      });
+      li.querySelector('.g-org').after(...cells);
+      row[1] += ' ' + fold(cells.map(x => x.textContent).join(' '));
+    }
+    document.querySelector('.g-find').placeholder = 'Find a name, organisation, city or contact';
+    document.body.classList.add('has-contacts');
   });
 </script>
 </body>

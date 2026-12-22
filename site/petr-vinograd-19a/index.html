@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en" data-bouquet="petr-vinograd-19a">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A little garden, just for you</title>
+<meta name="claude:search" content="For Petr, with our warmest wishes for Christmas and the New Year.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  body { --font-body: "EB Garamond"; }
+  #root { display: contents; }
+  .wish-off { color: transparent; }
+  .wish-tok { animation: wish-ink 0.25s ease both; }
+  @keyframes wish-ink { from { opacity: 0; } to { opacity: 1; } }
+  .wish-caret { display: inline-block; width: 0.34em; height: 0.34em; margin-left: 0.1em; border-radius: 50%; background: var(--ink); vertical-align: 0.12em; animation: wish-blink 1s ease-in-out infinite; }
+  @keyframes wish-blink { 50% { opacity: 0.2; } }
+  @media (prefers-reduced-motion: reduce) { .wish-tok, .wish-caret { animation: none; } }
+  .signature { margin-top: 1.5rem; text-align: left; }
+  .signature p { margin: 0.7rem 0 0; font-style: italic; }
+  @media (max-width: 540px) { .scene-story > p.wish { text-align: left; } }
+  /* Sit the bunch close under the signature. The engine leaves a margin around every drawing, so lift the plate by about that much. */
+  .scene-figure > .fig { margin-top: -4vh; }
+  /* The book's small-screen plate is portrait, but this bunch is a little wider than tall: fit the plate to it, or the spare height opens a gap. */
+  @media (max-width: 48rem) { .scene-figure > .fig { aspect-ratio: 11 / 10; margin-top: -9%; } }
+
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "../vendor/react.js",
+    "react/jsx-runtime": "../vendor/react-jsx-runtime.js",
+    "react-dom/client": "../vendor/react-dom-client.js"
+  }
+}
+</script>
+</head>
+<body>
+<script id="wish-card" type="application/json">{"lang": "en", "title": "A little garden, just for you", "subtitle": "For Petr, with our warmest wishes for Christmas and the New Year.", "paragraphs": ["Thank you for your time and your kindness to Celesnity this year. We hope 2027 is a great year for you and everyone at s16vc.", "We would have loved to bring you a bouquet of fresh lilies. Since we could not hand them to you in person, we thought we would grow you a little garden of our own. One that needs no water, never wilts, and will be here whenever you wish to visit it.", "There is also something beautiful about the way a flower grows. Quietly, patiently, a little more each day. We hope the year ahead brings you the same kind of steady growth, with time to rest and enjoy everything you have built.", "As Christmas approaches and another year draws to a close, we wish you a very Merry Christmas and a Happy New Year. May the coming year bring you enduring happiness and countless more beautiful moments with the people you love.", "Wherever the holidays find you, please know that you are very much in our thoughts."], "closing": ["With our warmest regards and heartfelt wishes for the season,", "Eric & Bill", "and everyone at Celesnity"], "caption": "Double white lilies, flushed pink at the heart."}</script>
+<div id="root"></div>
+
+<script type="module" src="../main.js"></script>
+</body>
+</html>

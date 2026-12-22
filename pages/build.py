@@ -10,10 +10,14 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 site = root / 'site'
 data = json.loads((root / 'data' / 'pages-v5.json').read_text())
-# Forms of address settled since the sheet: slug -> anh | chị | thầy | cô.
+# The forms of address a card may use, each with the sheet's placeholder it replaces.
+# data/address.json settles one per slug; any other form stops the build.
+FORMS = {'anh': 'anh/chị', 'chị': 'anh/chị', 'bác': 'anh/chị', 'thầy': 'thầy/cô'}
+BODY_FOR = {'anh': 2, 'chị': 1}  # shared bodies already written for one form
 address = {k: v['form'] for k, v in json.loads((root / 'data' / 'address.json').read_text()).items()
            if not k.startswith('_')}
-BODY_FOR = {'anh': 2, 'chị': 1}  # shared bodies already written for one form
+unknown = {k: f for k, f in address.items() if f not in FORMS}
+assert not unknown, f'forms of address must be one of {", ".join(FORMS)}: {unknown}'
 
 LANG = {'Tiếng Việt': 'vi', 'English': 'en'}
 CAPTION = {
@@ -30,8 +34,10 @@ def paras(text):
 
 
 def settle(p, form):
-    """Write one form of address in place of the sheet's anh/chị or thầy/cô."""
-    pair = 'thầy/cô' if form in ('thầy', 'cô') else 'anh/chị'
+    """Write one form of address (anh, chị, bác or thầy) in place of the sheet's placeholder."""
+    pair = FORMS[form]
+    text = ' '.join([p['title'], p['subtitle'], p['opening'], data['shared_bodies'][p['body']]])
+    assert pair in text, f'{p["slug"]}: "{form}" replaces {pair}, which this card does not use'
     swap = lambda t: t.replace(pair, form).replace(pair.capitalize(), form.capitalize())
     p = {**p, **{k: swap(p[k]) for k in ('title', 'subtitle', 'opening')}, 'check': ''}
     if form in BODY_FOR:
@@ -78,29 +84,55 @@ print(' '.join(flagged))
 
 
 # The gallery: every card on one page, at /wish-gallery, for the team to review them.
+# Phone, email and channel columns come from site/wish-gallery/contacts.json when it is there.
+# That file is private and ignored by git, so the published gallery shows no contact details.
 GALLERY = 'wish-gallery'
 assert GALLERY not in seen and GALLERY not in RESERVED
-groups = [('vi', 'Tiếng Việt'), ('en', 'English')]
+# Cities from the sheet's City column: Vietnam north to south, then the rest of the world.
+REGIONS = [
+    ('Miền Bắc', [('Hanoi', 'Hà Nội'), ('Hưng Yên', 'Hưng Yên')]),
+    ('Miền Trung', [('Huế', 'Huế'), ('Đà Nẵng', 'Đà Nẵng')]),
+    ('Miền Nam', [('Ho Chi Minh City', 'TP. Hồ Chí Minh'), ('Đồng Nai', 'Đồng Nai'),
+                  ('Bình Dương', 'Bình Dương'), ('Phú Quốc', 'Phú Quốc')]),
+    ('Châu Á', [(c, c) for c in ('Singapore', 'Hong Kong', 'Taipei')]),
+    ('Châu Âu', [(c, c) for c in ('London', 'Cambridge', 'Birmingham', 'Nottingham', 'Paris', 'Brussels',
+                                  'Stuttgart', 'Munich', 'Madrid', 'Lisbon', 'Vilnius')]),
+    ('Bắc Mỹ', [(c, c) for c in ('San Francisco', 'Palo Alto', 'Menlo Park', 'Stanford', 'Mountain View',
+                                 'Los Altos', 'Santa Clara', 'Seattle', 'Redmond', 'Toronto')]),
+]
+known = {c for _, cities in REGIONS for c, _ in cities}
 people = []
 for p in data['people']:
     if p['slug'] in address:
         p = settle(p, address[p['slug']])
     people.append(p)
+missing = sorted(p['slug'] for p in people if p.get('city') not in known)
+assert not missing, f'no region for these cities: {missing}'
 
 
 def row(p):
     lang = LANG[p['lang']]
     note = (f'<span class="g-check">{html.escape(p["check"])}</span>' if p['check'] else '')
-    return (f'<li data-q="{html.escape((p["name"] + " " + p["org"] + " " + p["slug"]).lower())}">'
-            f'<a href="../{p["slug"]}/" lang="{lang}">{html.escape(p["name"])}</a>'
+    tag = '<span class="g-lang">English</span>' if lang == 'en' else ''
+    q = ' '.join([p['name'], p['org'], p['city'], p['slug']]).lower()
+    return (f'<li data-slug="{p["slug"]}" data-q="{html.escape(q)}">'
+            f'<a href="../{p["slug"]}/" lang="{lang}">{html.escape(p["name"])}{tag}</a>'
             f'<span class="g-org">{html.escape(p["org"])}</span>{note}</li>')
 
 
 sections = []
-for lang, label in groups:
-    rows = [row(p) for p in people if LANG[p['lang']] == lang]
-    sections.append(f'<section><h2>{label} <span class="g-n">{len(rows)}</span></h2>\n<ol>\n'
-                    + '\n'.join(rows) + '\n</ol></section>')
+for region, cities in REGIONS:
+    blocks, n = [], 0
+    for city, label in cities:
+        rows = [row(p) for p in people if p['city'] == city]
+        if not rows:
+            continue
+        n += len(rows)
+        blocks.append(f'<div class="g-city"><h3>{label} <span class="g-n">{len(rows)}</span></h3>\n<ol>\n'
+                      + '\n'.join(rows) + '\n</ol></div>')
+    if n:
+        sections.append(f'<section><h2>{region} <span class="g-n">{n}</span></h2>\n'
+                        + '\n'.join(blocks) + '\n</section>')
 to_check = sum(1 for p in people if p['check'])
 
 page = f'''<!DOCTYPE html>
@@ -127,6 +159,9 @@ page = f'''<!DOCTYPE html>
   h2 {{ margin: 0 0 0.6rem; font-size: 1.05rem; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase;
     border-bottom: 1px solid var(--hair); padding-bottom: 0.4rem; }}
   .g-n {{ color: var(--faint); letter-spacing: 0; }}
+  .g-city + .g-city {{ margin-top: 1.4rem; }}
+  h3 {{ margin: 1rem 0 0.2rem; font-size: 1rem; font-weight: 400; font-style: italic; }}
+  .g-lang {{ margin-left: 0.5rem; font-size: 0.8rem; font-style: italic; color: var(--faint); }}
   ol {{ list-style: none; margin: 0; padding: 0; }}
   li {{ display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 0.2rem 1.2rem;
     padding: 0.5rem 0; border-bottom: 1px solid var(--hair); }}
@@ -135,7 +170,21 @@ page = f'''<!DOCTYPE html>
   .g-org {{ color: var(--faint); font-size: 0.95rem; }}
   .g-check {{ grid-column: 1 / -1; font-size: 0.85rem; font-style: italic; color: #a0522d; }}
   .g-none {{ display: none; margin-top: 2rem; text-align: center; font-style: italic; color: var(--faint); }}
+  .g-cols {{ display: none; }}
+  .g-contact {{ font-size: 0.9rem; overflow-wrap: anywhere; }}
+
+  .has-contacts main {{ max-width: 84rem; }}
+  .has-contacts .g-find {{ max-width: 46rem; margin-inline: auto; }}
+  .has-contacts li, .has-contacts .g-cols {{ display: grid; gap: 0.2rem 1.2rem;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 1.5fr) minmax(0, 1.3fr); }}
+  .has-contacts .g-cols {{ position: sticky; top: 0; z-index: 1; margin-top: 2rem; padding: 0.6rem 0;
+    background: var(--paper); border-bottom: 1px solid var(--rule); font-size: 0.9rem; font-style: italic; color: var(--faint); }}
+  li[hidden], .has-contacts li[hidden] {{ display: none; }}
   @media (max-width: 540px) {{ li {{ grid-template-columns: 1fr; }} }}
+  @media (max-width: 800px) {{
+    .has-contacts li {{ grid-template-columns: 1fr; }}
+    .has-contacts .g-cols, .g-contact:empty {{ display: none; }}
+  }}
 </style>
 </head>
 <body>
@@ -143,8 +192,9 @@ page = f'''<!DOCTYPE html>
 <header>
   <h1>Wish gallery</h1>
   <p class="g-sub">{len(people)} cards: {sum(1 for p in people if LANG[p['lang']] == 'vi')} in Vietnamese, {sum(1 for p in people if LANG[p['lang']] == 'en')} in English. {to_check} still need anh/chị or thầy/cô chosen.</p>
-  <input class="g-find" type="search" placeholder="Find a name or organisation" aria-label="Find a name or organisation">
+  <input class="g-find" type="search" placeholder="Find a name, organisation or city" aria-label="Find a name, organisation or city">
 </header>
+<div class="g-cols" aria-hidden="true"><span>Name</span><span>Organisation</span><span>Phone</span><span>Email</span><span>Existing channel</span></div>
 {chr(10).join(sections)}
 <p class="g-none">No card matches.</p>
 </main>
@@ -155,8 +205,25 @@ page = f'''<!DOCTYPE html>
   find.addEventListener('input', () => {{
     const q = fold(find.value.trim()); let shown = 0;
     for (const [li, text] of rows) {{ const on = text.includes(q); li.hidden = !on; shown += on; }}
-    document.querySelectorAll('section').forEach(s => s.hidden = !s.querySelector('li:not([hidden])'));
+    document.querySelectorAll('.g-city, section').forEach(s => s.hidden = !s.querySelector('li:not([hidden])'));
     none.style.display = shown ? 'none' : 'block';
+  }});
+  // Private columns: only where contacts.json sits beside this page.
+  fetch('contacts.json').then(r => r.ok ? r.json() : null).catch(() => null).then(contacts => {{
+    if (!contacts) return;
+    for (const row of rows) {{
+      const [li] = row, c = contacts[li.dataset.slug] || {{}};
+      const cells = ['phone', 'email', 'channel'].map(k => {{
+        const cell = document.createElement('span');
+        cell.className = 'g-contact';
+        cell.textContent = c[k] || '';
+        return cell;
+      }});
+      li.querySelector('.g-org').after(...cells);
+      row[1] += ' ' + fold(cells.map(x => x.textContent).join(' '));
+    }}
+    document.querySelector('.g-find').placeholder = 'Find a name, organisation, city or contact';
+    document.body.classList.add('has-contacts');
   }});
 </script>
 </body>
