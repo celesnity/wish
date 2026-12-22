@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-bouquet="thanh-duy">
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
@@ -27,11 +27,6 @@
   /* The book's small-screen plate is portrait, but this bunch is a little wider than tall: fit the plate to it, or the spare height opens a gap. */
   @media (max-width: 48rem) { .scene-figure > .fig { aspect-ratio: 11 / 10; margin-top: -9%; } }
 
-  .wish-make { font: inherit; font-size: 1rem; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--rule); border-radius: 0; padding: 0.7rem 0.2rem 0.35rem; min-height: 2.75rem; cursor: pointer; }
-  .wish-make:hover { border-bottom-color: var(--ink); }
-  .wish-make:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
-  .scene-figure { scroll-margin-bottom: 2.5rem; }
-  .scene-figure.is-waiting { margin-top: 3rem; }
 </style>
 <script type="importmap">
 {
@@ -44,8 +39,9 @@
 </script>
 </head>
 <body>
+<script id="wish-card" type="application/json">{"lang": "vi", "title": "Chúc mừng sinh nhật, Thành Duy", "subtitle": "Vài dòng và một bó hoa từ cả team Celesnity.", "paragraphs": ["Hôm nay là sinh nhật Duy, nên cả team gác công việc lại một chút để viết cho Duy vài dòng. Cảm ơn Duy vì đã ở đây cùng cả team.", "Có những ngày mọi thứ chạy trơn tru, cũng có những ngày chẳng có gì chịu chạy. Ngày nào có Duy thì cũng vui hơn.", "Cả team trồng tặng Duy một bó hoa ly. Hoa lớn lên lặng lẽ, mỗi ngày một chút, không vội. Chúc Duy tuổi mới cũng như thế: khỏe, vui, ngủ đủ giấc, và lớn lên theo cách của riêng mình."], "closing": ["Sinh nhật thật vui nhé,", "Cả team Celesnity"], "caption": "Hoa ly kép trắng, ửng hồng nơi nhụy."}</script>
 <div id="root"></div>
 
-<script type="module" src="main.js"></script>
+<script type="module" src="../main.js"></script>
 </body>
 </html>
