@@ -422,15 +422,16 @@ export default function PlantCanvas({
   ]);
 
   useEffect(() => {
-    const job = (deadline: number) => paint(deadline);
-    enqueue(job);
-    return () => dequeue(job);
+    // The queue holds one job per plate: this one. An older paint left in it would
+    // wind the finished plant back to an earlier frame.
+    enqueue(paint);
+    return () => dequeue(paint);
   }, [paint]);
 
   useEffect(() => {
     const wrap = box.current;
     if (!wrap) return;
-    const ro = new ResizeObserver(() => enqueue((d) => paint(d)));
+    const ro = new ResizeObserver(() => enqueue(paint));
     ro.observe(wrap);
     return () => ro.disconnect();
   }, [paint]);
