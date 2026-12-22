@@ -2,4 +2,3 @@
 node_modules/
 # Phone numbers and emails for the local gallery: never publish
 site/wish-gallery/contacts.json
-.contacts-password
