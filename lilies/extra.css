@@ -4,6 +4,8 @@
   .wish-caret { display: inline-block; width: 0.34em; height: 0.34em; margin-left: 0.1em; border-radius: 50%; background: var(--ink); vertical-align: 0.12em; animation: wish-blink 1s ease-in-out infinite; }
   @keyframes wish-blink { 50% { opacity: 0.2; } }
   @media (prefers-reduced-motion: reduce) { .wish-tok, .wish-caret { animation: none; } }
+  /* Keep the big first letter inside its own paragraph, even when that is one line long. */
+  .lead.wish { display: flow-root; }
   .signature { margin-top: 1.5rem; text-align: left; }
   .signature p { margin: 0.7rem 0 0; font-style: italic; }
   @media (max-width: 540px) { .scene-story > p.wish { text-align: left; } }

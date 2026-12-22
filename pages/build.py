@@ -36,15 +36,15 @@ def paras(text):
 def settle(p, form):
     """Write one form of address (anh, chị, bác or thầy) in place of the sheet's placeholder."""
     pair = FORMS[form]
-    text = ' '.join([p['title'], p['subtitle'], p['opening'], data['shared_bodies'][p['body']]])
+    text = p['title'] + ' ' + data['shared_bodies'][p['body']]
     assert pair in text, f'{p["slug"]}: "{form}" replaces {pair}, which this card does not use'
     swap = lambda t: t.replace(pair, form).replace(pair.capitalize(), form.capitalize())
-    p = {**p, **{k: swap(p[k]) for k in ('title', 'subtitle', 'opening')}, 'check': ''}
+    p = {**p, 'title': swap(p['title']), 'check': ''}
     if form in BODY_FOR:
         p['body_text'] = data['shared_bodies'][BODY_FOR[form]]
     else:
         p['body_text'] = swap(data['shared_bodies'][p['body']])
-    assert pair not in ' '.join([p['title'], p['subtitle'], p['opening'], p['body_text']]), p['slug']
+    assert pair not in p['title'] + ' ' + p['body_text'], p['slug']
     return p
 
 
@@ -60,8 +60,8 @@ for p in data['people']:
     card = {
         'lang': lang,
         'title': p['title'],
-        'subtitle': p['subtitle'],
-        'paragraphs': paras(p['opening']) + paras(p.get('body_text') or data['shared_bodies'][p['body']]),
+        'subtitle': data['subtitles'][p['closing']],  # subtitles and closings are both Vietnamese, then English
+        'paragraphs': paras(p.get('body_text') or data['shared_bodies'][p['body']]),
         'closing': [l.strip() for l in data['closings'][p['closing']].split('\n') if l.strip()],
         'caption': CAPTION[lang],
     }
@@ -70,7 +70,7 @@ for p in data['people']:
     s = s.replace('<html lang="en">', f'<html lang="{lang}" data-bouquet="{slug}">')
     s = re.sub(r'<title>.*?</title>', f'<title>{html.escape(p["title"])}</title>', s)
     s = re.sub(r'<meta name="claude:search" content=".*?">',
-               f'<meta name="claude:search" content="{html.escape(p["subtitle"])}">', s)
+               f'<meta name="claude:search" content="{html.escape(card["subtitle"])}">', s)
     s = s.replace('href="styles.css"', 'href="../styles.css"').replace('src="main.js"', 'src="../main.js"').replace('"./vendor/', '"../vendor/')
     s = s.replace('<div id="root"></div>',
                   f'<script id="wish-card" type="application/json">{blob}</script>\n<div id="root"></div>')

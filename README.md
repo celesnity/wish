@@ -11,7 +11,7 @@ A get-well page set in the style of Binh Pham's [Digital Plant](https://github.c
 | `lilies/WhenReached.tsx` | Holds the lilies back until half the plate is on screen, so they grow in front of the reader |
 | `lilies/lilies.ts` | The wish text and the lily's rules (axiom, rewriting rules, turtle, colours) |
 | `lilies/extra.css` | Styles for the streaming text |
-| `data/pages-v5.json` | The holiday wishes, draft v5: 208 people and teams, their openings, the shared bodies and the closings |
+| `data/pages-v5.json` | The holiday wishes, draft v5: 212 people and teams, the shared letters (one text per language, written out per form of address), the subtitles and the closings |
 | `pages/build.py` | Writes one page per person to `site/<slug>/`, with that person's text; captions per language are set here |
 | `lilies/card.ts` | Reads a personal page's text, so the same page code serves every card |
 | `data/address.json` | Forms of address (anh, chị, thầy, cô) settled since the sheet, with the evidence for each |
