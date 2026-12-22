@@ -17,7 +17,7 @@ A get-well page set in the style of Binh Pham's [Digital Plant](https://github.c
 | `data/address.json` | Forms of address (anh, chị, thầy, cô) settled since the sheet, with the evidence for each |
 | `vendor-react.sh` | Bundles React into `site/vendor/`, so the pages need no CDN |
 | `site/` | The built pages: static files, ready to serve |
-| `birthday/` | Thành Duy's birthday page, served at `/thanh-duy`: the words are in `letter.ts`, and `birthday/build.sh` rebuilds just this page |
+| `birthday/` | Thành Duy's birthday page, served at `/thanh-duy`: the words are in `build.py`, which rebuilds just this page |
 | `build.sh` | Builds `site/` |
 | `.claude/skills/digital-plant/` | The Digital Plant skill: how to make pages in the book's style (`SKILL.md`), its build scripts, and Binh Pham's original code in `digital-plants/` (see `UPSTREAM.md`) |
 
@@ -46,7 +46,7 @@ The page uses the book's own components, so it compiles inside Binh Pham's code.
 
 The first run installs that copy's dependencies with `npm ci`. Then the build writes `site/`. To build against another checkout instead, pass its path: `./build.sh path/to/digital-plants`.
 
-Each person's page is `site/<slug>/index.html`, served at `/<slug>`. `/wish-gallery` lists every card with a link, a search box, and a note on the ones whose form of address is still to choose. Phone, email and channel columns appear only where the private, git-ignored `site/wish-gallery/contacts.json` exists. To change a sign-off for everyone, edit `closings` in `data/pages-v5.json` and rebuild (or run `python3 pages/build.py`).
+Each person's page is `site/<slug>/index.html`, served at `/<slug>`. `/wish-gallery` lists every card with a link, a search box, and a note on the ones whose form of address is still to choose. Phone, email and channel come from `site/wish-gallery/contacts.json`, which is private and git-ignored. The live gallery has only its encrypted copy, `contacts.locked.json`, and asks for the password in `.contacts-password` (also git-ignored). After changing the contacts or the password, run `node pages/lock-contacts.mjs`. To change a sign-off for everyone, edit `closings` in `data/pages-v5.json` and rebuild (or run `python3 pages/build.py`).
 
 To view the page, serve `site/`:
 

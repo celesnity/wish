@@ -11,9 +11,9 @@ DP=$(cd "${1:-$SKILL/digital-plants}" && pwd)
 [ -x "$DP/node_modules/.bin/tsc" ] || (cd "$DP" && npm ci --no-audit --no-fund)
 rm -rf "$DP/wish-lilies"; cp -R "$ROOT/lilies" "$DP/wish-lilies"
 # The build empties site/ first. The gallery's contact details exist only there, so carry them over.
-PRIVATE="$ROOT/site/wish-gallery/contacts.json"; KEEP=$(mktemp)
-trap 'if [ -s "$KEEP" ]; then mkdir -p "$(dirname "$PRIVATE")"; cp "$KEEP" "$PRIVATE"; fi; rm -f "$KEEP"' EXIT
-[ ! -f "$PRIVATE" ] || cp "$PRIVATE" "$KEEP"
+GALLERY="$ROOT/site/wish-gallery"; KEEP=$(mktemp -d)
+trap 'mkdir -p "$GALLERY"; cp "$KEEP"/* "$GALLERY"/ 2>/dev/null || true; rm -rf "$KEEP"' EXIT
+cp "$GALLERY"/contacts*.json "$KEEP"/ 2>/dev/null || true
 "$SKILL/scripts/build.sh" "$DP" wish-lilies/page.tsx "$ROOT/site" "A little garden, just for you" \
   "A personal get-well letter with double white lilies, Christmas wishes and warm hopes for the New Year." \
   "$ROOT/lilies/extra.css"
@@ -21,4 +21,4 @@ rm -rf "$DP/wish-lilies"
 "$ROOT/vendor-react.sh" "$DP"
 python3 "$ROOT/anhNamTran/build.py"
 python3 "$ROOT/pages/build.py"
-"$ROOT/birthday/build.sh" "$DP"
+python3 "$ROOT/birthday/build.py"

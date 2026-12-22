@@ -24,7 +24,7 @@ CAPTION = {
     'vi': 'Hoa ly kép trắng, ửng hồng nơi nhụy.',
     'en': 'Double white lilies, flushed pink at the heart.',
 }
-RESERVED = {'components', 'lib', 'wish-lilies', 'anhNamTran'}
+RESERVED = {'components', 'lib', 'wish-lilies', 'anhNamTran', 'thanh-duy'}
 
 base = (site / 'index.html').read_text()
 
@@ -85,7 +85,8 @@ print(' '.join(flagged))
 
 # The gallery: every card on one page, at /wish-gallery, for the team to review them.
 # Phone, email and channel columns come from site/wish-gallery/contacts.json when it is there.
-# That file is private and ignored by git, so the published gallery shows no contact details.
+# That file is private and ignored by git. The published gallery has only contacts.locked.json, its
+# encrypted copy (pages/lock-contacts.mjs), and shows the columns once the password is typed in.
 GALLERY = 'wish-gallery'
 assert GALLERY not in seen and GALLERY not in RESERVED
 # Cities from the sheet's City column: Vietnam north to south, then the rest of the world.
@@ -179,7 +180,14 @@ page = f'''<!DOCTYPE html>
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.2fr) minmax(0, 0.9fr) minmax(0, 1.5fr) minmax(0, 1.3fr); }}
   .has-contacts .g-cols {{ position: sticky; top: 0; z-index: 1; margin-top: 2rem; padding: 0.6rem 0;
     background: var(--paper); border-bottom: 1px solid var(--rule); font-size: 0.9rem; font-style: italic; color: var(--faint); }}
-  li[hidden], .has-contacts li[hidden] {{ display: none; }}
+  li[hidden], .has-contacts li[hidden], .g-lock[hidden] {{ display: none; }}
+  .g-lock {{ display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: baseline; margin: 1rem 0 0; }}
+  .g-lock input {{ flex: 1 1 12rem; min-width: 0; font: inherit; color: var(--ink); background: none; border: 0;
+    border-bottom: 1px solid var(--rule); border-radius: 0; padding: 0.55rem 0.8rem; }}
+  .g-lock button {{ font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--rule);
+    border-radius: 0; padding: 0.55rem 0.2rem; cursor: pointer; }}
+  .g-lock input:focus, .g-lock button:hover {{ border-bottom-color: var(--ink); }}
+  .g-lock p {{ flex: 1 0 100%; margin: 0; color: var(--faint); font-style: italic; }}
   @media (max-width: 540px) {{ li {{ grid-template-columns: 1fr; }} }}
   @media (max-width: 800px) {{
     .has-contacts li {{ grid-template-columns: 1fr; }}
@@ -193,6 +201,11 @@ page = f'''<!DOCTYPE html>
   <h1>Wish gallery</h1>
   <p class="g-sub">{len(people)} cards: {sum(1 for p in people if LANG[p['lang']] == 'vi')} in Vietnamese, {sum(1 for p in people if LANG[p['lang']] == 'en')} in English. {to_check} still need anh/chị or thầy/cô chosen.</p>
   <input class="g-find" type="search" placeholder="Find a name, organisation or city" aria-label="Find a name, organisation or city">
+  <form class="g-lock" hidden>
+    <input type="password" autocomplete="current-password" required placeholder="Password for phone, email and channel" aria-label="Password for phone, email and channel">
+    <button type="submit">Show contacts</button>
+    <p role="status"></p>
+  </form>
 </header>
 <div class="g-cols" aria-hidden="true"><span>Name</span><span>Organisation</span><span>Phone</span><span>Email</span><span>Existing channel</span></div>
 {chr(10).join(sections)}
@@ -208,9 +221,9 @@ page = f'''<!DOCTYPE html>
     document.querySelectorAll('.g-city, section').forEach(s => s.hidden = !s.querySelector('li:not([hidden])'));
     none.style.display = shown ? 'none' : 'block';
   }});
-  // Private columns: only where contacts.json sits beside this page.
-  fetch('contacts.json').then(r => r.ok ? r.json() : null).catch(() => null).then(contacts => {{
-    if (!contacts) return;
+  // Private columns: from contacts.json where it sits beside this page, else from its locked copy.
+  const load = url => fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
+  const show = contacts => {{
     for (const row of rows) {{
       const [li] = row, c = contacts[li.dataset.slug] || {{}};
       const cells = ['phone', 'email', 'channel'].map(k => {{
@@ -224,7 +237,35 @@ page = f'''<!DOCTYPE html>
     }}
     document.querySelector('.g-find').placeholder = 'Find a name, organisation, city or contact';
     document.body.classList.add('has-contacts');
-  }});
+  }};
+  const bytes = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+  const unlock = async (box, password) => {{
+    const secret = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({{ name: 'PBKDF2', hash: 'SHA-256', salt: bytes(box.salt), iterations: box.iterations }},
+      secret, {{ name: 'AES-GCM', length: 256 }}, false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({{ name: 'AES-GCM', iv: bytes(box.iv) }}, key, bytes(box.data));
+    return JSON.parse(new TextDecoder().decode(plain));
+  }};
+  (async () => {{
+    const open = await load('contacts.json');
+    if (open) return show(open);
+    const box = await load('contacts.locked.json');
+    if (!box) return;
+    const form = document.querySelector('.g-lock'), input = form.querySelector('input'), said = form.querySelector('p');
+    form.hidden = false;
+    form.addEventListener('submit', async e => {{
+      e.preventDefault();
+      const button = form.querySelector('button');
+      button.disabled = true; said.textContent = '';
+      try {{
+        show(await unlock(box, input.value.trim()));
+        form.remove();
+      }} catch {{
+        said.textContent = 'That password did not work. Try again.';
+        button.disabled = false; input.select();
+      }}
+    }});
+  }})();
 </script>
 </body>
 </html>
