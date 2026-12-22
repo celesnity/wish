@@ -203,14 +203,18 @@ export default function PlantCanvas({
     // Beyond about 1.5 the extra pixels buy nothing on a washed drawing, and
     // they cost a great deal of memory across a page this long.
     const dpr = Math.min(1.5, window.devicePixelRatio || 1);
-    const sized = cv.width === cw * dpr && cv.height === ch * dpr;
+    // A canvas only holds whole pixels. Compare with the rounded size, or an odd-sized
+    // plate never matches and is wiped and started again on every frame.
+    const pw = Math.round(cw * dpr);
+    const ph = Math.round(ch * dpr);
+    const sized = cv.width === pw && cv.height === ph;
     if (!sized) {
       // Writing to width or height wipes the canvas, so whatever was on it is
       // gone and the plate has to be laid down again from the first mark.
       // Without this the figure can end up permanently blank: the early
       // return below sees nothing new to draw and leaves the cleared canvas.
-      cv.width = cw * dpr;
-      cv.height = ch * dpr;
+      cv.width = pw;
+      cv.height = ph;
       cv.style.width = `${cw}px`;
       cv.style.height = `${ch}px`;
       laid.current.key = "";
@@ -367,12 +371,13 @@ export default function PlantCanvas({
       if (o.kind === "leaf") seen += 1;
       if (i < laid.current.organs) continue;
       if (o.srcIndex > lastSrc) break;
-      laid.current.organs = i + 1;
-
       if (performance.now() >= deadline) {
         ranOut = true;
         break;
       }
+      // Only once there is time to draw it: marked any earlier, an organ the clock
+      // cut off was never drawn at all.
+      laid.current.organs = i + 1;
 
       const lit = active === o.srcIndex;
       if (o.kind === "leaf") {
