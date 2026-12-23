@@ -3,13 +3,16 @@ import FloraFigure from "@/components/FloraFigure";
 import Scene, { PageHead, Plate } from "@/components/Scene";
 import Story from "@/components/Story";
 import WhenReached from "./WhenReached";
+import TreeCanvas from "./TreeCanvas";
 import Wish from "./Wish";
 import { readCard } from "./card";
 import { personalLily, WISH } from "./lilies";
+import { personalTree } from "./tree";
 
 export default function Lilies() {
-  const [plant] = useState(personalLily);
   const [card] = useState(readCard);
+  const isTree = card?.plant === "tree";
+  const [plant] = useState(isTree ? personalTree : personalLily);
   const title = card?.title ?? "A little garden, just for you";
   return (
     <Story>
@@ -41,7 +44,7 @@ export default function Lilies() {
         </div>
         <Plate caption={card?.caption ?? plant.note}>
           <WhenReached label={plant.name}>
-            <FloraFigure plant={plant} weight={1.5} />
+            {isTree ? <TreeCanvas plant={plant} /> : <FloraFigure plant={plant} weight={1.5} />}
           </WhenReached>
         </Plate>
       </Scene>

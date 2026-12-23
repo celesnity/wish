@@ -9,7 +9,7 @@ export const WISH = [
 const card = typeof document === "undefined" ? undefined : document.documentElement.dataset.bouquet;
 const key = card ? `celesnity:wish:lilies:${card}:v1` : "celesnity:wish:lilies:v1";
 let sessionId;
-function bouquetId() {
+export function bouquetId() {
     if (sessionId)
         return sessionId;
     try {

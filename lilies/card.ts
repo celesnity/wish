@@ -12,6 +12,8 @@ export type Card = {
   paragraphs: string[];
   closing: string[];
   caption: string;
+  /** Which plant grows under the letter. Lilies unless it says otherwise. */
+  plant?: "tree";
 };
 
 export function readCard(): Card | undefined {

@@ -13,7 +13,7 @@ const card = typeof document === "undefined" ? undefined : document.documentElem
 const key = card ? `celesnity:wish:lilies:${card}:v1` : "celesnity:wish:lilies:v1";
 let sessionId: string | undefined;
 
-function bouquetId(): string {
+export function bouquetId(): string {
   if (sessionId) return sessionId;
   try {
     const saved = localStorage.getItem(key);

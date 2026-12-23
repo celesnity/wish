@@ -25,8 +25,10 @@
   @media (max-width: 540px) { .scene-story > p.wish { text-align: left; } }
   /* Sit the bunch close under the signature. The engine leaves a margin around every drawing, so lift the plate by about that much. */
   .scene-figure > .fig { margin-top: -4vh; }
+  /* The Christmas tree stands taller than the bunch. */
+  .scene-figure > .fig.tree { height: 62vh; margin-top: 0; }
   /* The book's small-screen plate is portrait, but this bunch is a little wider than tall: fit the plate to it, or the spare height opens a gap. */
-  @media (max-width: 48rem) { .scene-figure > .fig { aspect-ratio: 11 / 10; margin-top: -9%; } }
+  @media (max-width: 48rem) { .scene-figure > .fig { aspect-ratio: 11 / 10; margin-top: -9%; } .scene-figure > .fig.tree { aspect-ratio: 5 / 6; height: auto; margin-top: 0; } }
 
 </style>
 <script type="importmap">
@@ -40,7 +42,7 @@
 </script>
 </head>
 <body>
-<script id="wish-card" type="application/json">{"lang": "vi", "title": "Một khu vườn nhỏ, dành riêng cho anh", "subtitle": "Cùng những lời chúc ấm áp nhất cho mùa Giáng sinh và năm mới.", "paragraphs": ["Mùa lễ này, tất cả chúng tôi ở Celesnity muốn gửi đến anh một món quà nhỏ.", "Chúng tôi rất muốn được tự tay gửi tặng anh một bó hoa ly tươi. Nhưng vì chưa thể trao tận tay, chúng tôi đã trồng cho anh một khu vườn nhỏ của riêng mình. Khu vườn không cần tưới nước, không bao giờ héo, và sẽ luôn ở đây mỗi khi anh muốn ghé thăm.", "Cách một bông hoa lớn lên cũng thật đẹp. Lặng lẽ, kiên nhẫn, mỗi ngày một chút. Chúng tôi mong năm mới cũng mang đến cho anh sự lớn lên bền bỉ như thế, cùng những khoảng thời gian thong thả để tận hưởng những gì anh đã gây dựng.", "Khi Giáng sinh đang đến gần và một năm nữa sắp khép lại, chúng tôi chúc anh một mùa Giáng sinh thật an lành và một năm mới hạnh phúc. Mong năm mới mang đến cho anh niềm vui bền lâu và thật nhiều khoảnh khắc đẹp bên những người thân yêu.", "Dù kỳ nghỉ lễ này anh ở đâu, xin anh hãy biết rằng tất cả chúng tôi luôn nghĩ đến anh."], "closing": ["Với lời chào trân trọng và những lời chúc chân thành nhất cho mùa lễ,", "Eric & Bill", "cùng toàn thể đội ngũ Celesnity"], "caption": "Hoa ly kép trắng, ửng hồng nơi nhụy."}</script>
+<script id="wish-card" type="application/json">{"lang": "vi", "title": "Một khu vườn nhỏ, dành riêng cho anh", "subtitle": "Cùng những lời chúc ấm áp nhất cho mùa Giáng sinh và năm mới.", "paragraphs": ["Mùa lễ này, tất cả chúng tôi ở Celesnity muốn gửi đến anh một món quà nhỏ.", "Chúng tôi rất muốn được tự tay gửi tặng anh một bó hoa ly tươi. Nhưng vì chưa thể trao tận tay, chúng tôi đã trồng cho anh một khu vườn nhỏ của riêng mình. Khu vườn không cần tưới nước, không bao giờ héo, và sẽ luôn ở đây mỗi khi anh muốn ghé thăm.", "Cách một bông hoa lớn lên cũng thật đẹp. Lặng lẽ, kiên nhẫn, mỗi ngày một chút. Chúng tôi mong năm mới cũng mang đến cho anh sự lớn lên bền bỉ như thế, cùng những khoảng thời gian thong thả để tận hưởng những gì anh đã gây dựng.", "Khi Giáng sinh đang đến gần và một năm nữa sắp khép lại, chúng tôi chúc anh một mùa Giáng sinh thật an lành và một năm mới hạnh phúc. Mong năm mới mang đến cho anh niềm vui bền lâu và thật nhiều khoảnh khắc đẹp bên những người thân yêu.", "Dù kỳ nghỉ lễ này anh ở đâu, xin anh hãy biết rằng tất cả chúng tôi luôn nghĩ đến anh."], "closing": ["Với lời chào trân trọng và những lời chúc chân thành nhất cho mùa lễ,", "Eric & Bill", "cùng toàn thể đội ngũ Celesnity"], "caption": "Cây thông Noel, với ngôi sao trên ngọn và quà dưới gốc.", "plant": "tree"}</script>
 <div id="root"></div>
 
 <script type="module" src="../main.js"></script>

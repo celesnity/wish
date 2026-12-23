@@ -11,6 +11,8 @@ A get-well page set in the style of Binh Pham's [Digital Plant](https://github.c
 | `lilies/WhenReached.tsx` | Holds the lilies back until half the plate is on screen, so they grow in front of the reader |
 | `lilies/lilies.ts` | The wish text and the lily's rules (axiom, rewriting rules, turtle, colours) |
 | `lilies/extra.css` | Styles for the streaming text |
+| `lilies/tree.ts` | The Christmas fir grown under every Christmas card: its rules, needles, ornaments and star |
+| `lilies/TreeCanvas.tsx` | Paints the fir with the book's pencil and brush: needles, ornaments, lights, the star and the presents |
 | `data/pages-v5.json` | The holiday wishes, draft v5: 212 people and teams, the shared letters (one text per language, written out per form of address), the subtitles and the closings |
 | `pages/build.py` | Writes one page per Vietnamese card to `site/<slug>/`, and the one English page to `site/christmas-2026/`; captions per language are set here |
 | `lilies/card.ts` | Reads a personal page's text, so the same page code serves every card |

@@ -22,10 +22,9 @@ unknown = {k: f for k, f in address.items() if f not in FORMS}
 assert not unknown, f'forms of address must be one of {", ".join(FORMS)}: {unknown}'
 
 LANG = {'Tiếng Việt': 'vi', 'English': 'en'}
-CAPTION = {
-    'vi': 'Hoa ly kép trắng, ửng hồng nơi nhụy.',
-    'en': 'Double white lilies, flushed pink at the heart.',
-}
+# Every Christmas card grows a fir in place of the lilies.
+CAPTION = {'vi': 'Cây thông Noel, với ngôi sao trên ngọn và quà dưới gốc.',
+           'en': 'A Christmas fir, with a star at the top and presents beneath.'}
 SHARED_EN = 'christmas-2026'
 RESERVED = {'components', 'lib', 'wish-lilies', 'anhNamTran', 'thanh-duy', SHARED_EN}
 
@@ -72,6 +71,7 @@ for p in data['people']:
         'paragraphs': paras(p.get('body_text') or data['shared_bodies'][p['body']]),
         'closing': [l.strip() for l in data['closings'][p['closing']].split('\n') if l.strip()],
         'caption': CAPTION[lang],
+        'plant': 'tree',
     }
     if lang == 'en':
         assert english in (None, card), f'{slug}: its letter differs from the shared English page'
