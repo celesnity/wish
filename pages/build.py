@@ -133,7 +133,7 @@ def row(p):
 sections = [f'''<section><h2>English</h2>
 <ol>
 <li data-slug="{SHARED_EN}" data-q="english {SHARED_EN} christmas everyone">'''
-            f'''<a href="../{SHARED_EN}/" lang="en">A little garden, just for you</a>'''
+            f'''<a href="../{SHARED_EN}/" lang="en">A little tree, just for you</a>'''
             f'''<span class="g-org">One page for everyone who gets the English letter</span></li>
 </ol></section>''']
 for region, cities in REGIONS:
